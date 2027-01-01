@@ -394,6 +394,262 @@ const guideData=[
 function exerciseArt(name,large=false){
 const n=name.toLowerCase();
 const items=[
+["بارفیکس","pull","آویزان شو؛ آرنج‌ها را به سمت پهلو و پایین بکش.",[[50,17,50,29,38,24,29,12,50,48,43,62,40,77],[50,17,50,29,42,39,43,53,50,48,43,62,40,77]]],
+["شنا","push","بدن یک‌تکه؛ سینه را کنترل‌شده پایین ببر و زمین را فشار بده.",[[15,35,29,39,34,48,42,52,62,42,76,43,91,43],[15,35,29,39,37,51,45,57,62,42,76,43,91,43]]],
+["زیربغل خم دمبل","row","از مفصل لگن خم شو؛ دمبل‌ها را کنار پهلو بکش.",[[45,12,48,25,58,35,65,43,65,49,78,61,87,75],[45,12,48,25,54,37,49,48,65,49,78,61,87,75]]],
+["اسکوات با کش","squat","لگن را عقب بده؛ زانوها هم‌جهت پنجه‌ها.",[[48,10,49,24,39,35,35,47,51,46,65,59,69,76],[48,10,49,24,36,36,33,48,55,43,68,58,75,75]]],
+["لانج عقب","lunge","قدم به عقب؛ تنه بلند و زانوی جلو پایدار.",[[48,10,49,24,39,34,37,45,51,46,63,59,70,76],[48,10,49,24,38,35,36,47,51,46,71,60,83,76]]],
+["پل باسن","bridge","با فشار پاشنه‌ها لگن را بالا بیاور.",[[13,42,28,43,23,53,19,59,61,57,76,57,91,57],[13,42,28,43,23,53,19,59,57,38,76,49,91,57]]],
+["کرانچ معکوس","crunch","با جمع‌کردن لگن، زانوها را آرام به سمت تنه بیاور.",[[13,42,28,43,23,53,19,59,61,57,77,56,90,57],[13,42,28,43,23,53,19,59,53,49,67,34,76,46]]],
+["ددباگ","deadbug","دست و پای مخالف را دور کن؛ کمر ثابت.",[[13,42,28,43,21,30,15,19,60,56,76,56,89,56],[13,42,28,43,19,24,11,12,60,56,75,40,88,30]]],
+["پرس سرشانه","press","دمبل‌ها را بدون قوس‌دادن کمر بالای سر ببر.",[[48,10,49,24,38,33,34,45,51,47,61,61,64,76],[48,10,49,24,39,12,38,2,51,47,61,61,64,76]]],
+["نشر جانب","raise","دست‌ها را تا ارتفاع شانه بالا بیاور.",[[48,10,49,24,39,34,37,45,51,47,62,61,65,76],[48,10,49,24,31,27,18,27,51,47,62,61,65,76]]],
+["جلو بازو","curl","آرنج کنار تنه ثابت؛ ساعد را بالا بیاور.",[[48,10,49,24,39,35,38,48,51,47,62,61,65,76],[48,10,49,24,39,35,44,24,51,47,62,61,65,76]]],
+["راه رفتن طرفین با کش","band","قدم‌های کوتاه جانبی؛ زانوها نرم و هم‌جهت.",[[48,10,49,24,39,35,36,47,51,47,62,61,65,76],[48,10,49,24,39,35,36,47,51,47,68,59,77,75]]],
+["پلانک بغل","side","شانه و لگن روی هم؛ لگن را بالا نگه دار.",[[16,30,29,37,27,49,21,59,62,58,76,58,91,58],[16,30,29,37,27,49,21,59,54,38,76,58,91,58]]],
+["پلانک","plank","سر، تنه و لگن در یک خط؛ شکم را سفت کن.",[[14,35,29,40,33,51,39,58,62,43,77,44,92,44],[14,35,29,40,33,51,39,58,62,43,77,44,92,44]]],
+["جک بدون پرش","jack","پاها را یکی‌یکی باز کن و دست‌ها را بالا ببر.",[[48,10,49,24,39,34,36,44,51,47,61,61,65,76],[48,10,49,24,30,17,22,12,51,47,67,59,78,76]]],
+["کوهنوردی آرام","climber","در حالت شنا، زانوها را یکی‌یکی جلو بیاور.",[[14,34,29,39,34,51,40,58,62,43,77,44,92,44],[14,34,29,39,34,51,40,58,62,43,50,56,42,62]]],
+["برد داگ","bird","دست و پای مخالف را در امتداد تنه دراز کن.",[[43,13,45,27,36,39,31,48,57,48,70,59,79,70],[43,13,45,27,28,24,17,20,57,48,69,58,85,38]]]
+];
+const item=items.find(x=>n.includes(x[0]))||items[13];
+const [label,kind,caption,poses]=item;
+const draw=(p,offset)=>{
+const q=p.map((v,i)=>i%2===0?v+offset:v);
+const [hx,hy,sx,sy,ex,ey,wx,wy,px,py,kx,ky,ax,ay]=q;
+const line=(x1,y1,x2,y2,cls,w)=>'<path class="'+cls+'" d="M'+x1+' '+y1+' L'+x2+' '+y2+'" stroke-width="'+w+'"/>';
+return '<g class="figure">'+
+'<circle class="head" cx="'+hx+'" cy="'+hy+'" r="5.2"/>'+
+line(sx,sy,px,py,"torso",11)+
+line(sx+2,sy+1,ex+3,ey+2,"limb",5.8)+line(ex+3,ey+2,wx+3,wy+2,"limb",5.8)+
+line(sx-2,sy+2,ex-1,ey+3,"limb back",4.8)+line(ex-1,ey+3,wx-1,wy+3,"limb back",4.8)+
+line(px,py,kx,ky,"shorts",7.5)+line(kx,ky,ax,ay,"limb",6)+
+line(px+4,py+1,kx+5,ky,"shorts back",6)+line(kx+5,ky,ax+6,ay,"limb back",5)+
+'<circle class="joint" cx="'+sx+'" cy="'+sy+'" r="2.2"/><circle class="joint" cx="'+px+'" cy="'+py+'" r="2.2"/>'+
+'<path class="shoe" d="M'+(ax-2)+' '+ay+' q5 -2 9 1 l2 3 h-12z"/>'+
+'</g>';
+};
+const equipment=kind==="pull"?'<path class="equip" d="M18 7H82 M24 7v5 M76 7v5"/>':kind==="push"||kind==="plank"||kind==="climber"||kind==="side"||kind==="bird"||kind==="bridge"||kind==="crunch"||kind==="deadbug"?'<path class="floorline" d="M7 79H93"/>':kind==="row"||kind==="press"||kind==="raise"||kind==="curl"?'<g class="weights"><rect x="30" y="45" width="5" height="9" rx="1"/><rect x="66" y="45" width="5" height="9" rx="1"/></g>':kind==="squat"||kind==="band"?'<path class="bandline" d="M35 67 Q50 73 67 67"/>':'<path class="floorline" d="M12 80H88"/>';
+const secondEquip=equipment.replace(/(M|H|V)(-?\d+(?:\.\d+)?)/g,(m,a,v)=>a+(Number(v)+110));
+const scene=(p,off)=>'<g transform="translate('+off+' 0)">'+(off===0?equipment:secondEquip)+draw(p,0)+'</g>';
+return '<div class="exercise-demo instruction-plate'+(large?' is-large':'')+'" role="img" aria-label="'+label+'؛ دو مرحله شماتیک حرکت"><div class="plate-top"><span>راهنمای حرکت</span><span class="plate-index">01 / 02</span></div><svg viewBox="0 0 220 100" aria-hidden="true"><defs><linearGradient id="shirt-'+kind+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7b87"/><stop offset="1" stop-color="#e42e48"/></linearGradient></defs><rect class="pose-card" x="2" y="2" width="104" height="94" rx="9"/><rect class="pose-card" x="114" y="2" width="104" height="94" rx="9"/>'+scene(poses[0],0)+scene(poses[1],110)+'<path class="direction" d="M99 48h22m-6 -4 6 4 -6 4"/></svg><div class="plate-bottom"><span>شروع</span><span class="plate-caption">'+caption+'</span><span>حرکت</span></div></div>';
+}/* Rebuilt movement instruction plates */
+.exercise-art{background:transparent!important;border:0!important}
+.exercise-art .exercise-demo{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:inherit}
+.instruction-plate{--ink:#26313d;--skin:#d99b72;position:relative;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;width:100%;height:100%;min-height:76px;padding:5px 6px;border:1px solid #dce2e8;border-radius:14px;background:linear-gradient(145deg,#fbfcfd,#edf1f5);color:var(--ink);box-shadow:0 5px 18px rgba(0,0,0,.13)}
+.instruction-plate .plate-top,.instruction-plate .plate-bottom{display:flex;align-items:center;justify-content:space-between;gap:4px;position:relative;z-index:2;font-size:7px;font-weight:800;color:#687582;white-space:nowrap}
+.instruction-plate .plate-index{color:#d94357;letter-spacing:.5px}
+.instruction-plate svg{width:100%;height:calc(100% - 23px);min-height:45px;display:block;overflow:visible}
+.instruction-plate .pose-card{fill:#fff;stroke:#dce3e9;stroke-width:1}
+.instruction-plate .head{fill:var(--skin);stroke:#9d694d;stroke-width:.7}
+.instruction-plate .torso{stroke:#f05266;stroke-linecap:round;fill:none}
+.instruction-plate .limb{stroke:var(--skin);stroke-linecap:round;stroke-linejoin:round}
+.instruction-plate .limb.back{stroke:#b77d5d;opacity:.75}
+.instruction-plate .shorts{stroke:#303b4a;stroke-linecap:round;stroke-width:7.5}
+.instruction-plate .shorts.back{stroke:#596574;stroke-linecap:round}
+.instruction-plate .joint{fill:#f7c5a6;stroke:#9d694d;stroke-width:.6}
+.instruction-plate .shoe{fill:#344252}
+.instruction-plate .equip{fill:none;stroke:#344252;stroke-width:2.2;stroke-linecap:round}
+.instruction-plate .floorline{fill:none;stroke:#9ca8b3;stroke-width:1.4;stroke-linecap:round}
+.instruction-plate .bandline{fill:none;stroke:#d94357;stroke-width:2;stroke-dasharray:3 2}
+.instruction-plate .weights rect{fill:#354355;stroke:#1f2937;stroke-width:.7}
+.instruction-plate .direction{fill:none;stroke:#e34a5d;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:3 2;animation:plate-flow 1.5s ease-in-out infinite}
+.instruction-plate .plate-caption{overflow:hidden;text-overflow:ellipsis;max-width:58%;font-size:6px;font-weight:600;color:#596675}
+.instruction-plate.is-large{min-height:205px;padding:12px 14px;border-radius:20px}
+.instruction-plate.is-large .plate-top,.instruction-plate.is-large .plate-bottom{font-size:11px}
+.instruction-plate.is-large svg{height:calc(100% - 45px);min-height:140px}
+.instruction-plate.is-large .plate-caption{font-size:10px;max-width:65%}
+@keyframes plate-flow{0%,100%{opacity:.45;transform:translateX(0)}50%{opacity:1;transform:translateX(3px)}}
+@media(max-width:520px){.exercise-art{width:88px;height:70px;min-width:88px}.exercise-art .exercise-demo{inset:0}.instruction-plate{padding:3px 4px}.instruction-plate .plate-top,.instruction-plate .plate-bottom{font-size:6px}.instruction-plate .plate-caption{display:none}.instruction-plate.is-large{min-height:190px}.instruction-plate.is-large svg{min-height:130px}}
+@media(prefers-reduced-motion:reduce){.instruction-plate .direction{animation:none}}
+.exercise-identity{min-width:76px;min-height:64px;border-radius:14px;background:linear-gradient(145deg,#29232d,#171a24);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:#f4dce0;font-size:9px;text-align:center;padding:6px}
+.exercise-identity-mark{width:25px;height:25px;border:1px solid rgba(255,110,130,.65);border-radius:50%;display:grid;place-items:center;color:#ff7185;font-size:15px;font-weight:800}
+.guide-section,.guide-safety{padding:10px 12px;margin-top:8px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07)}
+.guide-section b,.guide-safety b{font-size:12px;color:#ffd2d9}
+.guide-section p,.guide-safety p{font-size:12px;line-height:1.9;margin:5px 0 0;color:#e5e0e5}
+.guide-safety{border-color:rgba(255,105,105,.35);background:rgba(180,35,55,.10)}
+.guide-safety b{color:#ff9aa8}
+
+/* Animated exercise cues: schematic only; written form cues remain authoritative */
+.exercise-demo{--demo-skin:#efc3a1;--demo-shirt:#ff5368;position:relative;isolation:isolate;width:104px;height:76px;min-width:104px;overflow:hidden;border:1px solid rgba(255,255,255,.08);border-radius:15px;background:radial-gradient(circle at 75% 18%,rgba(255,83,104,.2),transparent 42%),linear-gradient(145deg,#29232d,#171a24)}
+.exercise-demo.is-large{width:100%;height:150px;min-width:0;border-radius:16px}
+.demo-floor{position:absolute;left:8%;right:8%;bottom:17%;height:2px;background:linear-gradient(90deg,transparent,#85818e,transparent)}
+.demo-equipment{position:absolute;left:18%;right:18%;top:13%;height:4px;border-radius:6px;background:#ff8797;opacity:0}
+.demo-person{position:absolute;left:50%;top:43%;width:64px;height:62px;transform:translate(-50%,-50%);transform-origin:50% 50%;z-index:2}
+.demo-person i{position:absolute;display:block;font-style:normal}
+.demo-head{left:25px;top:0;width:11px;height:11px;border-radius:50%;background:var(--demo-skin)}
+.demo-neck{left:28px;top:9px;width:6px;height:6px;border-radius:3px;background:var(--demo-skin)}
+.demo-torso{left:20px;top:14px;width:22px;height:23px;border-radius:8px;background:linear-gradient(100deg,#ff8190,var(--demo-shirt) 65%,#d82e49)}
+.demo-arm{left:15px;top:16px;width:7px;height:18px;border-radius:8px;background:var(--demo-skin);transform-origin:50% 3px;transform:rotate(25deg)}
+.demo-arm:after,.demo-arm b{content:"";position:absolute;left:0;top:14px;width:6px;height:16px;border-radius:8px;background:var(--demo-skin);transform-origin:50% 3px;transform:rotate(-12deg)}
+.demo-arm-b{left:41px;transform:rotate(-25deg)}
+.demo-leg{left:21px;top:34px;width:8px;height:17px;border-radius:6px;background:#41495b;transform-origin:50% 2px;transform:rotate(7deg)}
+.demo-leg:after,.demo-leg b{content:"";position:absolute;left:0;top:13px;width:7px;height:15px;border-radius:6px;background:#d9dce4;transform-origin:50% 2px;transform:rotate(-5deg)}
+.demo-leg-b{left:33px;transform:rotate(-7deg)}
+.demo-motion-hint{position:absolute;z-index:3;left:5px;bottom:4px;padding:2px 5px;border-radius:8px;background:rgba(0,0,0,.38);color:#f4dce1;font-size:8px}
+.exercise-demo.pull .demo-equipment{opacity:1}
+.exercise-demo.pull .demo-person{animation:demo-pull-body 2.4s ease-in-out infinite}
+.exercise-demo.pull .demo-arm-a{animation:demo-pull-arm 2.4s ease-in-out infinite}
+.exercise-demo.pull .demo-arm-b{animation:demo-pull-arm 2.4s ease-in-out infinite reverse}
+.exercise-demo.push .demo-person,.exercise-demo.plank .demo-person,.exercise-demo.climber .demo-person{transform:translate(-50%,-50%) rotate(90deg) scale(.85)}
+.exercise-demo.push .demo-arm-a,.exercise-demo.push .demo-arm-b{animation:demo-push-arm 2s ease-in-out infinite}
+.exercise-demo.row .demo-person{animation:demo-hinge 2.4s ease-in-out infinite}
+.exercise-demo.row .demo-arm-a,.exercise-demo.row .demo-arm-b{animation:demo-row-arm 2.4s ease-in-out infinite}
+.exercise-demo.squat .demo-person{animation:demo-squat-body 2.2s ease-in-out infinite}
+.exercise-demo.squat .demo-leg-a{animation:demo-squat-leg 2.2s ease-in-out infinite}
+.exercise-demo.squat .demo-leg-b{animation:demo-squat-leg 2.2s ease-in-out infinite reverse}
+.exercise-demo.lunge .demo-person{animation:demo-lunge-body 2.4s ease-in-out infinite}
+.exercise-demo.lunge .demo-leg-a{animation:demo-lunge-a 2.4s ease-in-out infinite}
+.exercise-demo.lunge .demo-leg-b{animation:demo-lunge-b 2.4s ease-in-out infinite}
+.exercise-demo.bridge .demo-person,.exercise-demo.reverse-crunch .demo-person,.exercise-demo.deadbug .demo-person,.exercise-demo.side-plank .demo-person,.exercise-demo.bird-dog .demo-person{transform:translate(-50%,-45%) rotate(90deg) scale(.82)}
+.exercise-demo.bridge .demo-torso{animation:demo-bridge 2.2s ease-in-out infinite}
+.exercise-demo.reverse-crunch .demo-leg-a,.exercise-demo.reverse-crunch .demo-leg-b{animation:demo-reverse-crunch 2.2s ease-in-out infinite}
+.exercise-demo.deadbug .demo-arm-a{animation:demo-reach 2.4s ease-in-out infinite}
+.exercise-demo.deadbug .demo-leg-b{animation:demo-extend 2.4s ease-in-out infinite}
+.exercise-demo.press .demo-arm-a,.exercise-demo.press .demo-arm-b{animation:demo-overhead 2.2s ease-in-out infinite}
+.exercise-demo.raise .demo-arm-a,.exercise-demo.raise .demo-arm-b{animation:demo-lateral 2.2s ease-in-out infinite}
+.exercise-demo.curl .demo-arm-a,.exercise-demo.curl .demo-arm-b{animation:demo-curl 2s ease-in-out infinite}
+.exercise-demo.band-walk .demo-person{animation:demo-side-shift 2s ease-in-out infinite}
+.exercise-demo.band-walk .demo-leg-a{animation:demo-step 2s ease-in-out infinite}
+.exercise-demo.band-walk .demo-leg-b{animation:demo-step 2s ease-in-out infinite reverse}
+.exercise-demo.side-plank .demo-torso{animation:demo-side-lift 2.4s ease-in-out infinite}
+.exercise-demo.climber .demo-leg-a{animation:demo-climb 1.2s ease-in-out infinite}
+.exercise-demo.climber .demo-leg-b{animation:demo-climb 1.2s ease-in-out infinite reverse}
+.exercise-demo.step-jack .demo-arm-a,.exercise-demo.step-jack .demo-arm-b{animation:demo-jack-arm 2.2s ease-in-out infinite}
+.exercise-demo.step-jack .demo-leg-a,.exercise-demo.step-jack .demo-leg-b{animation:demo-step 2.2s ease-in-out infinite}
+.exercise-demo.bird-dog .demo-arm-a{animation:demo-reach 2.4s ease-in-out infinite}
+.exercise-demo.bird-dog .demo-leg-b{animation:demo-extend 2.4s ease-in-out infinite}
+@keyframes demo-pull-body{0%,100%{translate:0 4px}50%{translate:0 -6px}}
+@keyframes demo-pull-arm{0%,100%{rotate:0deg}50%{rotate:-42deg}}
+@keyframes demo-push-arm{0%,100%{rotate:0deg}50%{rotate:22deg}}
+@keyframes demo-hinge{0%,100%{rotate:0deg}50%{rotate:12deg}}
+@keyframes demo-row-arm{0%,100%{rotate:0deg}50%{rotate:-38deg}}
+@keyframes demo-squat-body{0%,100%{translate:0 0}50%{translate:0 6px}}
+@keyframes demo-squat-leg{0%,100%{rotate:0deg}50%{rotate:24deg}}
+@keyframes demo-lunge-body{0%,100%{translate:0 0}50%{translate:0 5px}}
+@keyframes demo-lunge-a{0%,100%{rotate:5deg}50%{rotate:30deg}}
+@keyframes demo-lunge-b{0%,100%{rotate:-5deg}50%{rotate:-25deg}}
+@keyframes demo-bridge{0%,100%{translate:0 3px}50%{translate:0 -8px}}
+@keyframes demo-reverse-crunch{0%,100%{rotate:0deg}50%{rotate:28deg}}
+@keyframes demo-reach{0%,100%{rotate:18deg}50%{rotate:-55deg}}
+@keyframes demo-extend{0%,100%{rotate:-8deg}50%{rotate:42deg}}
+@keyframes demo-overhead{0%,100%{rotate:0deg}50%{rotate:-78deg}}
+@keyframes demo-lateral{0%,100%{rotate:0deg}50%{rotate:-62deg}}
+@keyframes demo-curl{0%,100%{rotate:0deg}50%{rotate:-48deg}}
+@keyframes demo-side-shift{0%,100%{translate:0 0}50%{translate:5px 0}}
+@keyframes demo-step{0%,100%{translate:0 0}50%{translate:7px 0}}
+@keyframes demo-side-lift{0%,100%{translate:0 0}50%{translate:0 -6px}}
+@keyframes demo-climb{0%,100%{rotate:0deg}50%{rotate:45deg}}
+@keyframes demo-jack-arm{0%,100%{rotate:0deg}50%{rotate:-65deg}}
+@media(prefers-reduced-motion:reduce){.exercise-demo,.exercise-demo *{animation:none!important}}
+
+/* Final exercise-art layout overrides */
+.exercise-identity.exercise-art{display:block!important;position:relative;grid-area:art;width:104px;height:76px;min-width:104px;min-height:0;padding:0;overflow:hidden;border:1px solid rgba(255,255,255,.08);border-radius:15px;background:#1a1b24}
+.exercise-identity.exercise-art>.motion-scene{position:absolute;inset:0;display:block;width:100%;height:100%;min-height:0;border:0;border-radius:inherit}
+.motion-scene.is-large{width:100%;height:150px;min-height:150px}
+@media(max-width:520px){.exercise-identity.exercise-art{display:block!important;width:88px;height:70px;min-width:88px;min-height:0;padding:0}.exercise-identity.exercise-art>.motion-scene{width:100%;height:100%;min-height:0}}
+
+/* Premium illustrated exercise cards */
+.exercise-identity.exercise-art{display:block!important;position:relative;grid-area:art;width:116px;height:88px;min-width:116px;min-height:0;padding:0;overflow:hidden;border:1px solid rgba(255,255,255,.1);border-radius:16px;background:#151720}
+.exercise-diagram{width:100%;height:100%;position:relative;display:flex;flex-direction:column;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,rgba(255,83,104,.16),transparent 68%),linear-gradient(145deg,#252630,#13151d)}
+.exercise-diagram:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.045),transparent 36%,transparent 68%,rgba(255,255,255,.025))}
+.exercise-diagram svg{display:block;width:100%;height:100%;overflow:visible}
+.exercise-diagram .pose-panel{fill:rgba(255,255,255,.025);stroke:rgba(255,255,255,.085);stroke-width:.8}
+.exercise-diagram .pose-tag{font:700 6px sans-serif;letter-spacing:.55px;fill:#c5c4ce}
+.exercise-diagram .human{filter:drop-shadow(0 2px 2px rgba(0,0,0,.38))}
+.exercise-diagram .torso-shadow{fill:#a94c60;stroke:#10121a;stroke-width:2}
+.exercise-diagram .torso-fill{fill:#f07883;stroke:#ffc1b9;stroke-width:.7}
+.exercise-diagram .upper-arm-edge,.exercise-diagram .lower-arm-edge,.exercise-diagram .upper-leg-edge,.exercise-diagram .lower-leg-edge{stroke:#25232d;stroke-width:9.5;stroke-linecap:round;fill:none}
+.exercise-diagram .upper-arm,.exercise-diagram .lower-arm{stroke:#f2c3a9;stroke-width:7;stroke-linecap:round;fill:none}
+.exercise-diagram .upper-leg,.exercise-diagram .lower-leg{stroke:#d9a18f;stroke-width:8.1;stroke-linecap:round;fill:none}
+.exercise-diagram .neck-edge{stroke:#29232c;stroke-width:5.7;stroke-linecap:round}
+.exercise-diagram .neck{stroke:#efb99f;stroke-width:3.8;stroke-linecap:round}
+.exercise-diagram .head-shadow{fill:#2a222b}
+.exercise-diagram .head{fill:#f0bea3;stroke:#ffe0ce;stroke-width:.65}
+.exercise-diagram .hair{fill:#49333a}
+.exercise-diagram .joint{fill:#f5cbb5;stroke:#b87976;stroke-width:.75}
+.exercise-diagram .shoe{fill:#ff647b;stroke:#ffd4c2;stroke-width:.6}
+.exercise-diagram .gear{stroke:#ff8798;stroke-width:2.2;stroke-linecap:round;fill:none}
+.exercise-diagram .floor{stroke:#747987;stroke-width:1.5;stroke-dasharray:3 3;fill:none}
+.exercise-diagram .band{stroke:#ff7186;stroke-width:2;fill:none}
+.exercise-diagram .diagram-arrow{stroke:#ff7186;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none;stroke-dasharray:3 3;animation:diagram-flow 1.3s linear infinite}
+.exercise-diagram .pose-panel{animation:panel-breathe 5s ease-in-out infinite}
+.exercise-diagram .diagram-caption{display:none}
+.exercise-diagram.is-large{height:214px;border:1px solid rgba(255,255,255,.1);border-radius:18px}
+.exercise-diagram.is-large svg{height:168px}
+.exercise-diagram.is-large .diagram-caption{display:block;text-align:center;font-size:12px;line-height:1.8;color:#eee1e5;padding:0 12px 9px}
+.exercise-identity.exercise-art>.exercise-diagram{position:absolute;inset:0}
+@media(max-width:520px){.exercise-identity.exercise-art{width:94px;height:78px;min-width:94px}.exercise-diagram.is-large{height:198px}.exercise-diagram.is-large svg{height:156px}}
+@keyframes diagram-flow{to{stroke-dashoffset:-12}}
+@keyframes panel-breathe{0%,100%{fill:rgba(255,255,255,.02)}50%{fill:rgba(255,255,255,.055)}}
+@media(prefers-reduced-motion:reduce){.exercise-diagram .diagram-arrow,.exercise-diagram .pose-panel{animation:none}}
+</style></head>
+<body><header class="hero"><main>
+<div class="topline"><span class="brand-mark">C</span><span>CALISTHENICS / 30 DAYS</span><span class="live-pill">● برنامه فعال</span></div>
+<div class="hero-copy"><p class="eyebrow">YOUR PERSONAL TRAINING SPACE</p><h1>قوی‌تر از <span>دیروز.</span></h1><p>۳۰ روز برای بازگشت به قدرت، تمرکز و استمرار.</p></div>
+<div class="hero-meta"><span>⌁ تمرین خانگی</span><span>◷ روزی ۲۰–۳۰ دقیقه</span><span>↗ سطح بازگشت</span></div>
+</main></header>
+<main>
+<div class="page active" id="page-home"><section class="card" id="homeSection"><div class="row"><div><b id="weekTitle">هفته اول</b><p id="progressText">۰ از ۳۰ روز تکمیل شده</p></div><div style="text-align:left"><b id="percent">۰٪</b></div></div><div style="height:8px;background:#344438;border-radius:8px;overflow:hidden"><div id="bar" style="height:100%;width:0;background:var(--accent)"></div></div></section><section class="card"><h2>گزارش هفتگی</h2><p>اندازه‌ها را هفته‌ای یک‌بار ثبت کن.</p><div class="stats"><div><label>وزن (کیلوگرم)</label><input id="weight" type="number" step=".1"></div><div><label>دور شکم (سانتی‌متر)</label><input id="waist" type="number" step=".1"></div><div><label>بیشترین بارفیکس</label><input id="pullups" type="number"></div><div><label>بیشترین شنا</label><input id="pushups" type="number"></div></div><button id="saveWeek">ذخیره گزارش هفته</button><div id="weeklyHistory" class="notice"></div></section><section class="card"><h2>پشتیبان اطلاعات</h2><div class="row"><button class="secondary" id="export">خروجی گرفتن (JSON)</button><button class="secondary" id="importBtn">بازیابی فایل</button><input id="importFile" type="file" accept="application/json" class="hidden"></div><p class="notice" id="storageStatus">در حال آماده‌سازی فضای ذخیره‌سازی…</p><p class="notice">اطلاعات در IndexedDB همین مرورگر ذخیره می‌شود، نه در فضای ابری. برای انتقال به دستگاه دیگر از خروجی JSON و بازیابی استفاده کن.</p></section><section class="card"><h2>یادآوری ایمنی</h2><p>۵ دقیقه گرم‌کردن انجام بده. فعلاً Muscle Up، حرکات انفجاری و دیپ عمیق انجام نده. اگر درد مفصلی یا شانه و آرنج داشتی تمرین را متوقف کن. کاهش چربی شکم موضعی نیست و به تغذیه و کاهش چربی کل بدن وابسته است.</p></section>
+<footer>ساخته‌شده برای پیگیری تمرین‌های خانگی</footer></div>
+<div class="page" id="page-calendar"><section class="card" id="calendarSection"><h2>تقویم ۳۰ روزه</h2><div class="grid" id="calendar"></div></section><p class="notice">روی شماره هر روز بزن تا صفحه اختصاصی همان روز و تمرین‌هایش باز شود.</p></div>
+<div class="page" id="page-workout"><section class="card warmup-card" id="warmupCard"><div class="warmup-top"><span class="warmup-icon">♨</span><div><h2>قبل از شروع جلسه: گرم‌کردن ۶ تا ۸ دقیقه‌ای</h2><p>این بخش را قبل از اولین ست انجام بده؛ هدف بالا رفتن تدریجی ضربان و آماده شدن مفاصل است، نه خسته شدن.</p></div></div><div id="warmupContent"></div><p class="notice">قانون مهم: حرکات را نرم و بدون درد انجام بده. کشش ایستای شدید و طولانی را قبل از تمرین انجام نده. اگر هنوز بدن سرد است، ۱ تا ۲ دقیقه به گرم‌کردن اضافه کن.</p></section><section class="card" id="workoutSection"><h2 id="dayTitle">روز ۱</h2><p id="dayType"></p><div id="workout"></div><div id="sessionFields" class="hidden"><label>انرژی امروز</label><select id="energy"><option value="">انتخاب کن</option><option>کم</option><option>متوسط</option><option>خوب</option></select><label>درد یا ناراحتی؟</label><select id="pain"><option>ندارم</option><option>خفیف</option><option>زیاد</option></select><label>یادداشت</label><textarea id="notes" placeholder="حس و عملکرد امروز..."></textarea><button id="complete">ثبت تکمیل روز</button></div><p id="restMsg" class="muted"></p></section></div>
+<div class="page" id="page-coach"><section class="card" id="coachCard">
+<h2>🤖 مربی من در ChatGPT</h2>
+<p>برای ادامه برنامه با همین مربی، خلاصه وضعیت تمرینت را آماده کن و در ChatGPT بفرست. اگر محدودیت پیام خوردی، همین متن را در گفت‌وگوی جدید بفرست.</p>
+<label for="coachQuestion">موضوعی که می‌خواهی با مربی مطرح کنی (اختیاری)</label>
+<textarea id="coachQuestion" placeholder="مثلاً برنامه هفته بعد را با توجه به پیشرفتم تنظیم کن..."></textarea>
+<div class="row">
+<button id="prepareCoach">ساخت پیام و کپی</button>
+<button class="secondary" id="openCoach">باز کردن ChatGPT</button>
+</div>
+<textarea id="coachPrompt" readonly placeholder="پیام آماده اینجا نمایش داده می‌شود..." style="margin-top:12px;min-height:180px"></textarea>
+<p class="notice">برای بررسی عکس بدن، عکس را مستقیماً در گفت‌وگوی ChatGPT پیوست کن؛ این سایت عکس را ذخیره یا ارسال نمی‌کند. ارزیابی عکس فقط بازخورد کلی ظاهری است، نه تشخیص پزشکی یا تخمین دقیق درصد چربی.</p>
+</section></div>
+</main>
+<nav class="glass-dock" aria-label="ناوبری اصلی">
+<button class="dock-item is-active" data-page="home" aria-label="خانه"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>خانه</span></button>
+<button class="dock-item" data-page="calendar" aria-label="تقویم"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span>تقویم</span></button>
+<button class="dock-item" data-page="workout" aria-label="تمرین"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M3 9v6M18 7v10m3-8v6M6 12h12"/></svg><span>تمرین</span></button>
+<button class="dock-item" data-page="coach" aria-label="مربی"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 8.5 8.5 0 0 1-3.5-.8L4 20l1.2-3.6A7.2 7.2 0 0 1 4 12.5 7.5 7.5 0 0 1 12 5h.5a7.5 7.5 0 0 1 7.5 6.5Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg><span>مربی</span></button>
+</nav>
+<script>
+const plans={
+A:{name:"A · بالاتنه و بارفیکس",items:["بارفیکس ۳×۳ تا ۵ (در صورت نیاز کمک‌شده)","شنا ۳×۸ تا ۱۲","زیربغل خم دمبل ۲ کیلویی ۳×۱۲ تا ۱۵","پلانک ۳×۲۰ تا ۳۰ ثانیه"]},
+B:{name:"B · پا و شکم",items:["اسکوات با کش بالای زانو ۳×۱۲","لانج عقب ۲×۱۰ هر پا","پل باسن با کش ۳×۱۵","کرانچ معکوس ۳×۱۰ تا ۱۲","ددباگ ۲×۱۰ هر طرف"]},
+C:{name:"C · سرشانه و بازو",items:["پرس سرشانه دمبل ۳×۱۲","نشر جانب دمبل ۲×۱۲ تا ۱۵","جلو بازو دمبل ۲×۱۵","راه رفتن طرفین با کش ۲×۱۲ قدم هر طرف","پلانک بغل ۲×۲۰ ثانیه هر طرف"]},
+D:{name:"D · فول‌بادی و هوازی سبک",items:["جک بدون پرش ۳۰ ثانیه","کوهنوردی آرام ۲۰ ثانیه","اسکوات ۱۲ تکرار","پل باسن ۱۵ تکرار","برد داگ ۱۰ هر طرف"]}
+};
+const schedule=["A","B","R","C","R","D","R"];
+const warmups={
+A:[["۱ دقیقه","راه‌رفتن تند درجا + چرخش آرام دست‌ها","ضربان را کمی بالا ببر؛ بدون پرش."],["۱ دقیقه","چرخش شانه و جمع‌کردن کتف","۱۰ بار چرخش جلو و عقب، سپس ۱۰ بار کتف‌ها را عقب و پایین ببر."],["۱ دقیقه","چرخش مچ و آرنج","مچ‌ها و آرنج‌ها را نرم و در دامنه راحت بچرخان."],["۱ دقیقه","آویزان‌شدن فعال یا جمع‌کردن کتف","اگر بدون درد است ۲ نوبت ۱۰ ثانیه آویزان شو و کتف‌ها را کمی پایین بکش؛ در غیر این صورت حرکت کتف ایستاده."],["۱ تا ۲ دقیقه","شنا روی دیوار + چرخش تنه","۸ شنا روی دیوار و ۶ چرخش آرام تنه در هر سمت."],["۱ دقیقه","ست آماده‌سازی سبک","۵ شنای آسان و ۲ بارفیکس کمکی یا فقط حرکت کتف؛ سپس ست اصلی را شروع کن."]],
+B:[["۱ دقیقه","راه‌رفتن تند درجا","قدم‌ها را کمی بلندتر کن و دست‌ها را حرکت بده."],["۱ دقیقه","مچ پا و زانو","۱۰ بار بالا آمدن روی پنجه و ۸ خم‌و‌راست‌شدن نرم زانو."],["۱ دقیقه","چرخش لگن و بازکردن مفصل ران","هر سمت ۸ دایره کوچک لگن و ۸ بار باز و بسته کردن زانو."],["۱ دقیقه","اسکوات نیمه بدون وزنه","۱۰ تکرار آهسته با زانوهای هم‌جهت پنجه."],["۱ دقیقه","لانج عقب کوتاه و پل باسن","۵ لانج کوتاه هر پا و ۱۰ پل باسن آرام."],["۱ دقیقه","قدم‌زدن طرفین با کش","۶ قدم به هر سمت با کش بالای زانو؛ فشار سبک."]],
+C:[["۱ دقیقه","راه‌رفتن درجا","دست‌ها را همراه قدم‌ها حرکت بده."],["۱ دقیقه","چرخش شانه و باز و بسته کردن دست‌ها","۱۰ چرخش شانه و ۱۰ بار بازکردن دست‌ها در ارتفاع سینه."],["۱ دقیقه","چرخش آرنج و مچ","مفاصل را با دامنه نرم و بدون فشار آماده کن."],["۱ دقیقه","نشر دست بدون وزنه","۱۰ بار دست‌ها را تا ارتفاع شانه بالا بیاور؛ شانه‌ها را بالا نکش."],["۱ دقیقه","پرس سرشانه بدون وزنه","۱۰ تکرار آرام و کنترل‌شده در دامنه بدون درد."],["۱ دقیقه","جلو بازو بدون وزنه و حرکت کتف","۱۰ خم‌کردن آرنج و ۱۰ جمع‌کردن ملایم کتف."]],
+D:[["۱ دقیقه","راه‌رفتن تند درجا","به‌تدریج ریتم را بیشتر کن."],["۱ دقیقه","چرخش شانه، آرنج و مچ","هرکدام چند دور نرم و کنترل‌شده."],["۱ دقیقه","چرخش لگن و مچ پا","مفاصل پایین‌تنه را آماده کن."],["۱ دقیقه","اسکوات نیمه","۱۰ تکرار با دامنه راحت."],["۱ دقیقه","قدم‌برداری طرفین و بالا آوردن زانو","هر سمت ۸ قدم و ۱۰ بار بالا آوردن زانو."],["۱ دقیقه","تمرین سبک حرکات جلسه","۵ کوهنوردی آرام در هر پا و ۵ برد داگ هر سمت؛ بعد وارد دور اصلی شو."]]
+};
+const guideData=[
+["بارفیکس","🧗","از میله ثابت و محکم استفاده کن. دست‌ها کمی بازتر از شانه، شست دور میله. ابتدا کتف‌ها را بدون خم‌کردن آرنج کمی پایین بکش؛ سپس آرنج‌ها را به سمت پهلو و پایین حرکت بده. فقط تا جایی بالا برو که بدون تاب و درد کنترل داری؛ آرام پایین بیا.","شانه‌ها را از گوش دور نگه دار؛ گردن را جلو نده.","پاها آرام و تنه بدون تاب؛ با لگد یا پرش شروع نکن.","پایین‌آمدن را رها نکن؛ آرنج را با ضربه قفل نکن.","نسخه آسان: بارفیکس کمکی با کشِ مناسب و محکم، یا فقط جمع‌کردن کتف در حالت آویزان؛ اگر آویزان‌شدن درد دارد، حرکت را حذف کن.","درد تیز شانه/آرنج، گزگز یا حس ناپایداری = توقف. از صندلی لق یا تکیه‌گاه نامطمئن برای کمک استفاده نکن."],
+["شنا","🤸","دست‌ها زیر شانه یا کمی بازتر، انگشت‌ها رو به جلو و بدن از سر تا پاشنه یک خط. آرنج‌ها حدود ۳۰ تا ۴۵ درجه از تنه فاصله داشته باشند. سینه را بین دست‌ها پایین ببر و زمین را فشار بده.","شکم و باسن را منقبض نگه دار؛ کمر گود یا لگن آویزان نشود.","آرنج‌ها را کاملاً به طرفین باز نکن؛ گردن در امتداد ستون فقرات بماند.","فقط تا دامنه‌ای پایین برو که شانه بدون درد و کتف کنترل‌شده بماند.","نسخه آسان: شنا به دیوار؛ سپس شنا روی سطح بلند و ثابت. زانوها فقط وقتی فرم تنه حفظ می‌شود گزینه بعدی‌اند.","درد جلوی شانه، مچ یا تیرکشیدن آرنج = توقف؛ دامنه را به زور زیاد نکن."],
+["زیربغل خم دمبل","🏋️","پاها به عرض لگن، زانو کمی خم. از مفصل لگن به جلو خم شو، ستون فقرات خنثی و دمبل‌ها زیر شانه. آرنج‌ها را نزدیک تنه به سمت عقب بکش و آهسته پایین بیاور.","گردن ادامه ستون فقرات؛ نگاه به زمین چند قدم جلوتر.","تنه را ثابت نگه دار؛ کمر را گرد یا بیش‌ازحد گود نکن.","دمبل را با تاب تنه بالا نکش؛ شانه را به گوش نزدیک نکن.","نسخه آسان: بدون وزنه، دامنه کوتاه‌تر و مکث کوتاه در بالا.","اگر کمر درد می‌گیرد، تنه را بالاتر بیاور یا حرکت را متوقف کن."],
+["پلانک","🧍","ساعدها روی زمین و آرنج دقیقاً زیر شانه. پاها عقب، بدن در یک خط از سر تا پاشنه. شکم و باسن را ملایم منقبض کن و تنفس عادی داشته باش.","فشار را بین ساعد و پنجه پا پخش کن.","لگن نه بیفتد و نه خیلی بالا برود؛ سر را رها نکن.","زمان را با حفظ فرم تمام کن؛ لرزش شدید یا حبس نفس علامت پایان ست است.","نسخه آسان: پلانک روی زانو یا پلانک دست روی دیوار/سطح بلند.","درد کمر یا شانه، بی‌حسی یا سرگیجه = توقف."],
+["اسکوات با کش","🦵","کش حلقه‌ای را بالای زانو قرار بده؛ پاها حدود عرض شانه و پنجه‌ها کمی رو به بیرون. لگن را عقب و پایین ببر، زانوها هم‌جهت پنجه‌ها. تا دامنه‌ای برو که پاشنه روی زمین بماند؛ با فشار کل کف پا بلند شو.","زانوها به داخل نریزند؛ کش را فقط با فشار ملایم رو به بیرون نگه دار.","تنه طبیعی متمایل می‌شود اما کمر گرد نشود؛ پاشنه‌ها بلند نشوند.","عمق بیشتر الزاماً بهتر نیست؛ دامنه بدون درد و کنترل‌شده انتخاب کن.","نسخه آسان: اسکوات نیمه بدون کش یا نشستن و بلندشدن از صندلی ثابت.","درد تیز زانو/لگن یا از دست‌رفتن تعادل = توقف."],
+["لانج عقب","🚶","صاف بایست و در صورت نیاز کنار دیوار بمان. یک قدم کنترل‌شده به عقب بردار، هر دو زانو را خم کن و تنه را تقریباً عمودی نگه دار. از پای جلو به زمین فشار بده و برگرد.","پای جلو کاملاً روی زمین؛ زانوی جلو در راستای انگشتان پا.","گام نه خیلی کوتاه و نه خیلی بلند؛ لگن رو به جلو بماند.","برای پایین رفتن زانو را به زمین نکوب؛ با سرعت سقوط نکن.","نسخه آسان: لانج کوتاه با تکیه به دیوار یا split squat با دامنه کم.","درد زانو/کشاله ران یا عدم تعادل = توقف؛ دامنه را کاهش بده."],
+["پل باسن","🍑","به پشت بخواب، زانوها خم و کف پاها روی زمین به عرض لگن. شکم را کمی سفت کن، با فشار پاشنه‌ها لگن را بالا بیاور تا تنه و ران تقریباً در یک خط شوند؛ آرام پایین برو.","حرکت از مفصل ران و انقباض باسن؛ دنده‌ها پایین بمانند.","در بالا کمر را گود نکن و زانوها را به بیرون/داخل رها نکن.","بالاتر بردن لگن هدف نیست؛ فقط تا جایی بالا بیا که کمر خنثی بماند.","نسخه آسان: بالا آوردن لگن با دامنه کوتاه‌تر.","درد کمر یا گرفتگی دردناک همسترینگ = توقف و اصلاح جای پا."],
+["کرانچ معکوس","🔄","به پشت بخواب، زانوها خم و لگن و زانو حدود ۹۰ درجه. با بازدم شکم را منقبض کن و لگن را فقط کمی از زمین جمع کن؛ آهسته به شروع برگرد.","حرکت کوچک از جمع‌شدن لگن است، نه تاب‌دادن پاها.","گردن و شانه‌ها رها؛ کمر را با ضربه به زمین نکوب.","اگر فقط پاها تاب می‌خورند یا کمر قوس می‌گیرد، دامنه را کم کن.","نسخه آسان: تیلت لگن در حالت خوابیده یا بالا آوردن متناوب یک زانو.","درد کمر یا کشیدگی گردن = توقف."],
+["ددباگ","🐞","به پشت، دست‌ها رو به سقف و ران‌ها عمودی با زانوهای خم. کمر را در وضعیت طبیعیِ کنترل‌شده نگه دار. دست و پای مخالف را آهسته دور کن و پیش از جداشدن کمر از کنترل، برگردان.","بازدم هنگام دورکردن دست و پا؛ حرکت آهسته.","لگن نچرخد؛ دامنه فقط تا جایی که کمر ثابت می‌ماند.","پا را تا زمین پایین نبر اگر کمر قوس می‌گیرد.","نسخه آسان: فقط حرکت پاشنه یک پا روی زمین یا فقط حرکت دست.","درد کمر یا ناتوانی در حفظ کنترل = دامنه کمتر یا توقف."],
+["پرس سرشانه","🏋️","نشسته یا ایستاده با دمبل‌های سبک کنار شانه شروع کن. مچ‌ها صاف و ساعد تقریباً عمودی. دمبل‌ها را در مسیری راحت بالای سر ببر و آرام پایین بیاور.","دنده‌ها روی لگن؛ شکم ملایم فعال.","کمر را برای بالا بردن وزنه گود نکن؛ شانه‌ها را به گوش نکش.","دامنه بالای سر فقط در صورت حرکت بدون درد و کنترل‌شده.","نسخه آسان: پرس یک‌دست با دامنه کوتاه یا بالا بردن دست بدون وزنه در مسیر بدون درد.","درد یا گیرکردن شانه، بی‌حسی یا درد گردن = توقف؛ وزنه را سبک‌تر کن."],
+["نشر جانب","💪","دمبل سبک کنار ران، آرنج کمی خم. دست‌ها را در صفحه کمی جلوتر از بدن تا حداکثر حدود ارتفاع شانه بالا بیاور؛ آهسته پایین بیاور.","شانه‌ها پایین و گردن آزاد؛ مچ خنثی.","تنه تاب نخورد و دست‌ها ناگهانی بالا پرتاب نشوند.","بالاتر از ارتفاع شانه نرو مگر دامنه کاملاً راحت و بدون درد باشد.","نسخه آسان: بدون وزنه یا با دامنه کوتاه‌تر.","درد جلوی یا کنار شانه = توقف؛ با درد از دامنه عبور نکن."],
+["جلو بازو","💪","صاف بایست، آرنج‌ها نزدیک پهلو و مچ صاف. دمبل را با خم‌کردن آرنج بالا بیاور؛ بدون حرکت شانه، آهسته پایین ببر.","آرنج‌ها تقریباً کنار تنه ثابت بمانند.","کمر را عقب نده و مچ را خم نکن.","پایین‌بردن را کنترل کن و آرنج را با ضربه قفل نکن.","نسخه آسان: یک دمبل سبک‌تر/بدون وزنه و تکرار آهسته.","درد تیز آرنج یا مچ = توقف."],
+["راه رفتن طرفین با کش","👣","کش حلقه‌ای سالم را بالای زانو قرار بده. نیم‌اسکوات کم‌عمق، پاها موازی و لگن ثابت. قدم کوتاه به پهلو بردار و پای دیگر را با کنترل نزدیک کن؛ کش شل نشود.","زانوها هم‌جهت پنجه پا؛ پنجه‌ها رو به جلو.","پاها را روی هم ضربدری نکن و تنه را به طرفین تاب نده.","قدم کوتاه بهتر از کشیدن بیش‌ازحد کش است.","نسخه آسان: بدون کش و با دامنه کمتر.","درد زانو/لگن یا کشیدن/پارگی کش = توقف."],
+["پلانک بغل","🧍","روی ساعد به پهلو قرار بگیر؛ آرنج زیر شانه. زانوها خم برای نسخه ساده یا پاها کشیده. لگن را بالا بیاور تا شانه، لگن و زانو/مچ در یک خط باشند.","شانه از گوش دور؛ لگن رو به جلو.","بدن به جلو یا عقب نچرخد؛ روی مفصل شانه فرو نریز.","مدت کوتاه با فرم خوب بهتر از نگه‌داشتن طولانی با افت لگن است.","نسخه آسان: زانوها خم و روی زمین؛ یا پلانک بغل کنار دیوار.","درد شانه یا کمر = توقف."],
+["جک بدون پرش","🤾","صاف بایست. یک پا را به پهلو ببر و هم‌زمان دست‌ها را تا دامنه راحت بالا ببر؛ پا را برگردان و سمت دیگر را تکرار کن. بدون پرش و نرم قدم بردار.","وزن را آرام منتقل کن و زانو را کمی نرم نگه دار.","پا را نکوب و زانو را به داخل رها نکن.","سرعتی انتخاب کن که بتوانی راحت حرف بزنی.","نسخه آسان: فقط قدم جانبی کوچک، دست‌ها روی لگن.","درد زانو/مچ یا تنگی نفس غیرعادی = توقف."],
+["کوهنوردی آرام","⛰️","در وضعیت شنا با دست‌ها زیر شانه شروع کن. بدن در یک خط؛ یک زانو را آرام به سمت جلو بیاور، برگردان و پای دیگر را عوض کن. لگن تا حد ممکن ثابت بماند.","شکم فعال و فشار دست‌ها یکنواخت.","کمر گود نشود؛ شانه‌ها روی مچ‌ها بمانند.","سرعت را کم کن؛ برای جلو آوردن زانو کمر را نچرخان.","نسخه آسان: دست‌ها روی دیوار یا سطح بلند و زانوها را یکی‌یکی بالا بیاور.","درد مچ/شانه/کمر یا از دست‌رفتن فرم = توقف."],
+["برد داگ","🐕","چهاردست‌وپا، دست زیر شانه و زانو زیر لگن. شکم را ملایم سفت کن. دست و پای مخالف را در امتداد تنه دراز کن؛ مکث کوتاه و آرام برگردان.","لگن موازی زمین؛ نگاه به زمین.","کمر را گود نکن و لگن را نچرخان؛ دست و پا را بالاتر از تنه نبر.","اگر تعادل سخت است ابتدا فقط یک دست یا یک پا را حرکت بده.","نسخه آسان: سر دادن پنجه پا روی زمین به عقب یا بالا بردن یک دست.","درد کمر یا ناتوانی در ثابت نگه‌داشتن لگن = توقف."]
+];
+
+function exerciseArt(name,large=false){
+const n=name.toLowerCase();
+const items=[
 ["بارفیکس","pull","آویزان شو؛ آرنج‌ها را به سمت پهلو و پایین بکش."],
 ["شنا","push","بدن یک‌تکه؛ سینه را کنترل‌شده پایین ببر و زمین را فشار بده."],
 ["زیربغل خم دمبل","row","از مفصل لگن خم شو؛ دمبل‌ها را کنار پهلو بکش."],
