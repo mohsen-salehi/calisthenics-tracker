@@ -286,6 +286,12 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
 @keyframes demo-climb{0%,100%{rotate:0deg}50%{rotate:45deg}}
 @keyframes demo-jack-arm{0%,100%{rotate:0deg}50%{rotate:-65deg}}
 @media(prefers-reduced-motion:reduce){.exercise-demo,.exercise-demo *{animation:none!important}}
+
+/* Final exercise-art layout overrides */
+.exercise-identity.exercise-art{display:block!important;position:relative;grid-area:art;width:104px;height:76px;min-width:104px;min-height:0;padding:0;overflow:hidden;border:1px solid rgba(255,255,255,.08);border-radius:15px;background:#1a1b24}
+.exercise-identity.exercise-art>.motion-scene{position:absolute;inset:0;display:block;width:100%;height:100%;min-height:0;border:0;border-radius:inherit}
+.motion-scene.is-large{width:100%;height:150px;min-height:150px}
+@media(max-width:520px){.exercise-identity.exercise-art{display:block!important;width:88px;height:70px;min-width:88px;min-height:0;padding:0}.exercise-identity.exercise-art>.motion-scene{width:100%;height:100%;min-height:0}}
 </style></head>
 <body><header class="hero"><main>
 <div class="topline"><span class="brand-mark">C</span><span>CALISTHENICS / 30 DAYS</span><span class="live-pill">● برنامه فعال</span></div>
@@ -352,9 +358,17 @@ const guideData=[
 
 function exerciseArt(name,large=false){
 const n=name.toLowerCase();
-const kinds=[["بارفیکس","pull"],["شنا","push"],["زیربغل خم دمبل","row"],["اسکوات با کش","squat"],["لانج عقب","lunge"],["پل باسن","bridge"],["کرانچ معکوس","reverse-crunch"],["ددباگ","deadbug"],["پرس سرشانه","press"],["نشر جانب","raise"],["جلو بازو","curl"],["راه رفتن طرفین با کش","band-walk"],["پلانک بغل","side-plank"],["پلانک","plank"],["جک بدون پرش","step-jack"],["کوهنوردی آرام","climber"],["برد داگ","bird-dog"]];
-const match=kinds.find(([label])=>n.includes(label))||["حرکت","plank"];
-return '<div class="exercise-demo '+match[1]+(large?' is-large':'')+'" role="img" aria-label="نمای شماتیک متحرک '+match[0]+'"><span class="demo-equipment"></span><span class="demo-floor"></span><div class="demo-person"><i class="demo-head"></i><i class="demo-neck"></i><i class="demo-torso"></i><i class="demo-arm demo-arm-a"><b></b></i><i class="demo-arm demo-arm-b"><b></b></i><i class="demo-leg demo-leg-a"><b></b></i><i class="demo-leg demo-leg-b"><b></b></i></div><span class="demo-motion-hint">نمای شماتیک حرکت</span></div>';
+const kinds=[
+["بارفیکس","pull",false],["شنا","push",true],["زیربغل خم دمبل","row",false],
+["اسکوات با کش","squat",false],["لانج عقب","lunge",false],["پل باسن","bridge",true],
+["کرانچ معکوس","crunch",true],["ددباگ","deadbug",true],["پرس سرشانه","press",false],
+["نشر جانب","raise",false],["جلو بازو","curl",false],["راه رفتن طرفین با کش","band",false],
+["پلانک بغل","side",true],["پلانک","plank",true],["جک بدون پرش","jack",false],
+["کوهنوردی آرام","climber",true],["برد داگ","bird",true]
+];
+const match=kinds.find(([label])=>n.includes(label))||["حرکت","plank",true];
+const [label,motion,floor]=match;
+return '<div class="motion-scene '+motion+(floor?' floor':'')+(large?' is-large':'')+'" role="img" aria-label="نمای شماتیک متحرک '+label+'"><span class="motion-glow"></span><span class="motion-equipment"></span><span class="motion-floor"></span><div class="motion-person"><i class="m-head"></i><i class="m-neck"></i><i class="m-torso"></i><i class="m-arm m-arm-left"><b></b></i><i class="m-arm m-arm-right"><b></b></i><i class="m-leg m-leg-left"><b></b></i><i class="m-leg m-leg-right"><b></b></i></div><span class="motion-label">نمای شماتیک</span></div>';
 }
 const titles={A:"جلسه A",B:"جلسه B",C:"جلسه C",D:"جلسه D",R:"ریکاوری / استراحت"};
 let data={days:{},weeks:{}},selected=1,db=null;
@@ -428,5 +442,5 @@ $("export").onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:"
 $("importBtn").onclick=()=>$("importFile").click();$("importFile").onchange=async e=>{try{data=JSON.parse(await e.target.files[0].text());save();alert("اطلاعات بازیابی شد")}catch{alert("فایل معتبر نیست")}};
 
 document.querySelectorAll(".dock-item").forEach(item=>item.addEventListener("click",()=>showPage(item.dataset.page)));
-if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));initStorage();
+if("serviceWorker"in navigator)window.addEventListener("load",async()=>{try{const regs=await navigator.serviceWorker.getRegistrations();await Promise.all(regs.map(r=>r.unregister()));if("caches"in window){const keys=await caches.keys();await Promise.all(keys.filter(k=>k.startsWith("calisthenics-tracker-")).map(k=>caches.delete(k)));}}catch(e){console.warn("Cache cleanup skipped",e)}});initStorage();
 </script></body></html>
