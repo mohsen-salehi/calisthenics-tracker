@@ -29,8 +29,61 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
 @media(max-width:520px){header{padding:24px 16px 20px}main{width:calc(100% - 20px);padding-top:10px}.card{border-radius:16px;margin:10px 0;padding:14px}.grid{gap:5px}.day{min-height:49px;padding:6px 0;border-radius:9px;font-size:13px}.day small{font-size:8px}.row{gap:8px}.row button{width:100%;flex-basis:100%}.stats{gap:8px}h2{font-size:16px}button{min-height:44px}}
 @media(max-width:360px){.day{font-size:12px;min-height:45px}.day small{font-size:7px}.stats{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Apple-inspired visual refresh */
+:root{--bg:#09090c;--panel:rgba(25,25,30,.78);--muted:#a1a1aa;--accent:#ff3548;--accent2:#ff7885;--line:rgba(255,255,255,.085);--text:#f5f5f7;--shadow:0 18px 55px rgba(0,0,0,.28)}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.75;letter-spacing:-.15px;background:radial-gradient(ellipse at 50% -18%,rgba(255,53,72,.19),transparent 42%),radial-gradient(ellipse at 100% 42%,rgba(255,255,255,.025),transparent 35%),#09090c}
+.hero{padding:26px 0 42px;background:linear-gradient(180deg,rgba(255,53,72,.12),rgba(9,9,12,0));box-shadow:none;border-bottom:1px solid rgba(255,255,255,.055);overflow:hidden}
+.hero:after{width:360px;height:360px;left:-140px;top:-210px;border-color:rgba(255,255,255,.08);box-shadow:0 0 0 36px rgba(255,255,255,.018),0 0 0 76px rgba(255,255,255,.012)}
+.hero main{width:min(100% - 36px,900px);padding:0}
+.topline{display:flex;align-items:center;gap:10px;color:#b8b8c0;font-size:10px;font-weight:800;letter-spacing:1.5px}
+.brand-mark{width:30px;height:30px;display:grid;place-items:center;border-radius:10px;background:linear-gradient(145deg,#ff6472,#d91e35);color:white;font-size:17px;font-weight:900;letter-spacing:0;box-shadow:0 5px 18px rgba(255,53,72,.25)}
+.live-pill{margin-right:auto;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.045);border-radius:99px;padding:4px 10px;color:#e5e5e9;font-size:10px;letter-spacing:0}
+.hero-copy{padding:42px 0 23px}.eyebrow{font-size:10px!important;letter-spacing:2px;color:#ff8792!important;font-weight:800;margin-bottom:8px!important}
+h1{font-size:clamp(35px,8vw,58px);line-height:1.25;font-weight:850;letter-spacing:-2px}
+h1 span{color:#ff5969}.hero-copy>p:last-child{font-size:14px;color:#aaaab4;margin-top:8px}
+.hero-meta{display:flex;gap:9px;flex-wrap:wrap}.hero-meta span{font-size:11px;color:#d0d0d6;padding:7px 11px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.035);border-radius:99px;backdrop-filter:blur(16px)}
+main{width:min(100% - 32px,900px);padding:20px 0 54px}
+.card{position:relative;background:linear-gradient(145deg,rgba(29,29,35,.88),rgba(18,18,23,.88));border:1px solid rgba(255,255,255,.075);border-radius:24px;padding:clamp(18px,3vw,26px);margin:15px 0;box-shadow:0 14px 42px rgba(0,0,0,.18);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+h2{font-size:17px;font-weight:750;letter-spacing:-.35px;margin-bottom:14px}
+p{font-size:13px;color:#a6a6af}
+#progressText{font-size:12px;margin-top:3px}
+#percent{font-size:25px;font-weight:800;letter-spacing:-1px}
+#bar{box-shadow:0 0 16px rgba(255,53,72,.35)}
+.grid{gap:8px}
+.day{min-height:67px;border:1px solid rgba(255,255,255,.07);border-radius:15px;background:rgba(255,255,255,.035);font-size:15px;font-weight:750;backdrop-filter:blur(10px)}
+.day small{font-size:9px;color:#9999a4;margin-top:2px}
+.day.active{border:1px solid rgba(255,75,92,.85);background:linear-gradient(145deg,rgba(255,53,72,.2),rgba(255,53,72,.07));box-shadow:0 0 0 3px rgba(255,53,72,.08),inset 0 0 18px rgba(255,53,72,.06)}
+.day.done{background:linear-gradient(145deg,#a51d31,#581521);border-color:rgba(255,91,108,.5);color:white}
+.exercise{padding:15px 0;gap:13px;border-bottom:1px solid rgba(255,255,255,.065)}
+.exercise label{font-size:13px;font-weight:600}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);cursor:pointer}
+button{border-radius:14px;padding:12px 17px;font-size:13px;font-weight:750;background:linear-gradient(135deg,#ff5969,#e51f37);box-shadow:0 8px 22px rgba(229,31,55,.18)}
+button:active{transform:scale(.985)}
+.secondary,.guide-toggle{background:rgba(255,255,255,.055);color:#e8e8ed;border:1px solid rgba(255,255,255,.1);box-shadow:none}
+.guide-toggle{color:#ff8b96;border-radius:11px}
+.guide{background:rgba(255,255,255,.035);border:1px solid rgba(255,85,101,.2);border-radius:17px;padding:16px}
+.guide-figure{border-radius:17px;background:rgba(255,53,72,.12)}
+.guide strong{color:#ff8995}
+input[type=number],select,textarea{background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.11);border-radius:14px;padding:12px 14px;font-size:13px}
+input:focus,select:focus,textarea:focus{border-color:rgba(255,83,101,.8);box-shadow:0 0 0 4px rgba(255,53,72,.09)}
+.stats{gap:12px}.stat{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:16px}
+#coachCard{border-color:rgba(255,75,92,.23);background:linear-gradient(145deg,rgba(75,22,32,.42),rgba(22,20,25,.9))}
+#coachCard h2{display:flex;align-items:center;gap:8px}
+#coachPrompt{font-size:12px;line-height:1.9;color:#d7d7de}
+.notice{font-size:11px;line-height:1.9}
+footer{opacity:.7;padding:26px 0}
+@media(min-width:700px){.hero-copy{padding-top:54px}.card:first-child{margin-top:22px}.grid{gap:10px}.day{min-height:76px}}
+@media(max-width:520px){.hero{padding:20px 0 30px}.hero main{width:calc(100% - 28px)}.hero-copy{padding:34px 0 18px}h1{font-size:39px}.hero-meta{gap:6px}.hero-meta span{font-size:10px;padding:6px 9px}main{width:calc(100% - 22px);padding-top:12px}.card{border-radius:20px;margin:11px 0;padding:16px}.grid{gap:5px}.day{min-height:59px;border-radius:12px;font-size:14px}.day small{font-size:8px}.row{gap:8px}.row button{width:auto;flex:1 1 100%}.exercise{gap:10px}.guide{margin:5px 0 0;padding:13px}.stats{gap:9px}}
+@media(max-width:360px){h1{font-size:34px}.day{min-height:53px;font-size:12px}.day small{font-size:7px}}
+@media(prefers-reduced-motion:no-preference){.card{animation:rise-in .55s both}.card:nth-of-type(2){animation-delay:.04s}.card:nth-of-type(3){animation-delay:.08s}@keyframes rise-in{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}}
+@media(prefers-reduced-motion:reduce){.card{animation:none}}
 </style></head>
-<body><header><main><h1>برنامه ۳۰ روزه کلیستنیکس</h1><p>تمرین خانگی · روزی ۲۰ تا ۳۰ دقیقه · ثبت پیشرفت</p></main></header>
+<body><header class="hero"><main>
+<div class="topline"><span class="brand-mark">C</span><span>CALISTHENICS / 30 DAYS</span><span class="live-pill">● برنامه فعال</span></div>
+<div class="hero-copy"><p class="eyebrow">YOUR PERSONAL TRAINING SPACE</p><h1>قوی‌تر از <span>دیروز.</span></h1><p>۳۰ روز برای بازگشت به قدرت، تمرکز و استمرار.</p></div>
+<div class="hero-meta"><span>⌁ تمرین خانگی</span><span>◷ روزی ۲۰–۳۰ دقیقه</span><span>↗ سطح بازگشت</span></div>
+</main></header>
 <main>
 <section class="card"><div class="row"><div><b id="weekTitle">هفته اول</b><p id="progressText">۰ از ۳۰ روز تکمیل شده</p></div><div style="text-align:left"><b id="percent">۰٪</b></div></div><div style="height:8px;background:#344438;border-radius:8px;overflow:hidden"><div id="bar" style="height:100%;width:0;background:var(--accent)"></div></div></section>
 <section class="card"><h2>تقویم ۳۰ روزه</h2><div class="grid" id="calendar"></div></section>
@@ -48,13 +101,6 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
 </div>
 <textarea id="coachPrompt" readonly placeholder="پیام آماده اینجا نمایش داده می‌شود..." style="margin-top:12px;min-height:180px"></textarea>
 <p class="notice">برای بررسی عکس بدن، عکس را مستقیماً در گفت‌وگوی ChatGPT پیوست کن؛ این سایت عکس را ذخیره یا ارسال نمی‌کند. ارزیابی عکس فقط بازخورد کلی ظاهری است، نه تشخیص پزشکی یا تخمین دقیق درصد چربی.</p>
-</section>
-<section class="card" id="coachCard">
-<h2>مربی من در ChatGPT</h2>
-<p>برای ادامه برنامه، بررسی پیشرفت یا گرفتن برنامه جدید، خلاصه وضعیتت را همراه خودت به ChatGPT ببر.</p>
-<div class="row"><button id="openCoach">ادامه گفتگو با مربی</button><button class="secondary" id="copyCoach">فقط کپی خلاصه پیشرفت</button></div>
-<p class="notice" id="coachStatus">با زدن دکمه، خلاصه تمرین‌ها و اندازه‌های ثبت‌شده آماده کپی می‌شود؛ بعد ChatGPT باز می‌شود تا متن را آنجا بفرستی.</p>
-<p class="notice">عکس بدن را فقط داخل گفت‌وگوی ChatGPT و با انتخاب خودت ارسال کن. این اپ عکس را ذخیره یا ارسال نمی‌کند.</p>
 </section>
 <section class="card"><h2>یادآوری ایمنی</h2><p>۵ دقیقه گرم‌کردن انجام بده. فعلاً Muscle Up، حرکات انفجاری و دیپ عمیق انجام نده. اگر درد مفصلی یا شانه و آرنج داشتی تمرین را متوقف کن. کاهش چربی شکم موضعی نیست و به تغذیه و کاهش چربی کل بدن وابسته است.</p></section>
 <footer>ساخته‌شده برای پیگیری تمرین‌های خانگی</footer>
@@ -135,9 +181,5 @@ $("saveWeek").onclick=()=>{let w=Math.ceil(selected/7);data.weeks[w]={weight:$("
 $("export").onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="calisthenics-progress.json";a.click();URL.revokeObjectURL(a.href)};
 $("importBtn").onclick=()=>$("importFile").click();$("importFile").onchange=async e=>{try{data=JSON.parse(await e.target.files[0].text());save();alert("اطلاعات بازیابی شد")}catch{alert("فایل معتبر نیست")}};
 
-function coachSummary(){const completed=Object.entries(data.days||{}).filter(([_,v])=>v.done).map(([d])=>d);const logs=Object.entries(data.days||{}).sort((a,b)=>Number(a[0])-Number(b[0])).map(([d,v])=>{const p=dayPlan(Number(d));return "روز "+d+" ("+titles[p]+"): "+(v.done?"تکمیل‌شده":"ناتمام")+"؛ انرژی: "+(v.energy||"ثبت‌نشده")+"؛ درد: "+(v.pain||"ثبت‌نشده")+"؛ یادداشت: "+(v.notes||"—")}).join("\\n");const weeks=Object.entries(data.weeks||{}).sort((a,b)=>Number(a[0])-Number(b[0])).map(([w,v])=>"هفته "+w+": وزن "+(v.weight||"—")+" کیلو، دور شکم "+(v.waist||"—")+" سانتی‌متر، بارفیکس "+(v.pullups||"—")+"، شنا "+(v.pushups||"—")).join("\\n");return "من از اپ کلیستنیکس ۳۰ روزه‌ام آمده‌ام و می‌خواهم همین‌جا با تو ادامه بدهم. لطفاً بر اساس اطلاعات زیر مربی من باش و برنامه را با سابقه و پیشرفتم تنظیم کن.\n\nتجهیزات: بارفیکس خانگی، کش مینی‌لوپ کوتاه حدود ۳۰ سانتی‌متر و دو دمبل ۲ کیلویی.\nزمان تمرین: ۲۰ تا ۳۰ دقیقه در خانه.\nسابقه: قبلاً سطح حرفه‌ای و توانایی Muscle Up داشتم، بعد وقفه دارم و می‌خواهم تدریجی برگردم.\nهدف: کاهش چربی کلی بدن، برگشت قدرت و عضله و آمادگی ایمن برای Muscle Up.\n\nروزهای تکمیل‌شده: "+(completed.join("، ")||"هنوز موردی ثبت نشده")+" از ۳۰.\n\nثبت روزانه:\n"+(logs||"هنوز داده‌ای ثبت نشده.")+"\n\nاندازه‌گیری‌های هفتگی:\n"+(weeks||"هنوز اندازه‌گیری ثبت نشده.")+"\n\nلطفاً اول وضعیت فعلی‌ام را خلاصه کن، سپس قدم بعدی برنامه را پیشنهاد بده. درد یا ناراحتی ثبت‌شده را جدی بگیر و تا آماده‌شدن تدریجی، تمرین انفجاری یا Muscle Up تجویز نکن."; }
-async function copyCoachContext(){const text=coachSummary();try{await navigator.clipboard.writeText(text);$("coachStatus").textContent="خلاصه پیشرفت کپی شد. حالا آن را در گفت‌وگوی ChatGPT جای‌گذاری و ارسال کن."}catch(e){const t=document.createElement("textarea");t.value=text;document.body.append(t);t.select();const ok=document.execCommand("copy");t.remove();$("coachStatus").textContent=ok?"خلاصه پیشرفت کپی شد. آن را در ChatGPT جای‌گذاری کن.":"کپی خودکار ممکن نشد؛ از دکمه کپی دوباره تلاش کن."}}
-$("copyCoach").onclick=copyCoachContext;
-$("openCoach").onclick=()=>{window.open("https://chatgpt.com/","_blank","noopener");copyCoachContext()};
 if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));initStorage();
 </script></body></html>
