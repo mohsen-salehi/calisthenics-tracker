@@ -2,10 +2,32 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#17251d"><meta name="description" content="ردیاب ۳۰ روزه تمرین کلیستنیکس خانگی">
+<meta name="theme-color" content="#ed293d"><meta name="description" content="ردیاب ۳۰ روزه تمرین کلیستنیکس خانگی">
 <link rel="manifest" href="./manifest.webmanifest"><title>۳۰ روز کلیستنیکس</title>
 <style>
-:root{color-scheme:dark;--bg:#101812;--panel:#1a2820;--muted:#a8b7aa;--accent:#a8c686;--line:#344438;--danger:#e6a19a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f3f5ef;font-family:Tahoma,Arial,sans-serif;line-height:1.8}header{padding:24px 18px 18px;background:linear-gradient(140deg,#263d2d,#17251d)}main{max-width:760px;margin:auto;padding:16px}h1{font-size:23px;margin:0}h2{font-size:18px;margin:0 0 12px}p{margin:6px 0;color:var(--muted)}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.day{padding:8px 2px;border:1px solid var(--line);border-radius:10px;background:#17221a;color:#eee;min-height:48px}.day.active{outline:2px solid var(--accent)}.day.done{background:#30452e}.day small{display:block;color:var(--muted);font-size:10px}.muted{color:var(--muted)}.exercise{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);margin-top:5px}label{flex:1}.pill,button,select,input[type=number],textarea{font:inherit}button{border:0;border-radius:10px;padding:10px 14px;background:var(--accent);color:#17251d;font-weight:bold;cursor:pointer}.secondary{background:#344438;color:#fff}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}input[type=number],select,textarea{width:100%;padding:10px;border-radius:9px;border:1px solid var(--line);background:#111b14;color:#fff;margin:4px 0 10px}textarea{min-height:76px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:#111b14;padding:12px;border-radius:10px}.stat b{font-size:20px;color:var(--accent)}.hidden{display:none}.notice{font-size:12px;color:var(--muted)}a{color:var(--accent)}footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
+:root{color-scheme:dark;--bg:#0b0b10;--panel:#15151d;--muted:#a5a5b4;--accent:#ff3b4a;--accent2:#ff6570;--line:#30303d;--text:#f7f7fb;--shadow:0 12px 32px rgba(0,0,0,.24)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(ellipse at 85% 0%,rgba(255,59,74,.12),transparent 34%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.8;min-height:100vh}
+header{padding:30px 18px 26px;background:linear-gradient(125deg,#a91428 0%,#ed293d 52%,#741326 100%);box-shadow:0 10px 35px rgba(226,30,58,.2);position:relative;overflow:hidden}
+header:after{content:"";position:absolute;width:220px;height:220px;border:1px solid rgba(255,255,255,.13);border-radius:50%;left:-70px;top:-115px;box-shadow:0 0 0 24px rgba(255,255,255,.035),0 0 0 50px rgba(255,255,255,.025)}header main{position:relative;z-index:1}
+h1{font-size:clamp(22px,5vw,30px);margin:0;font-weight:900;letter-spacing:-.5px}h2{font-size:18px;margin:0 0 12px;font-weight:800}p{margin:6px 0;color:var(--muted)}
+main{width:min(100% - 28px,760px);margin:auto;padding:16px 0 28px}
+.card{background:linear-gradient(145deg,rgba(26,26,37,.98),rgba(19,19,28,.98));border:1px solid var(--line);border-radius:20px;padding:clamp(14px,3.5vw,20px);margin:14px 0;box-shadow:var(--shadow)}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}.day{min-width:0;padding:9px 2px;border:1px solid var(--line);border-radius:12px;background:#1b1b26;color:var(--text);min-height:54px;font-size:14px;transition:transform .15s,border-color .15s,background .15s}
+.day:active{transform:scale(.96)}.day.active{border:2px solid var(--accent);background:rgba(255,59,74,.12);box-shadow:0 0 0 3px rgba(255,59,74,.09)}.day.done{background:linear-gradient(145deg,#8e1c2b,#541722);border-color:#c92a3d}.day small{display:block;color:#c7c7d2;font-size:clamp(8px,2vw,10px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.muted,.notice{color:var(--muted)}.exercise{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line)}.exercise:last-child{border-bottom:0}
+input[type=checkbox]{width:21px;height:21px;flex:0 0 21px;accent-color:var(--accent);margin:5px 0 0}label{flex:1;min-width:0}
+button,select,input,textarea{font:inherit}button{border:0;border-radius:12px;padding:11px 16px;background:linear-gradient(135deg,var(--accent2),var(--accent));color:white;font-weight:800;cursor:pointer;box-shadow:0 5px 16px rgba(255,59,74,.16);transition:filter .15s,transform .15s}
+button:hover{filter:brightness(1.08)}button:active{transform:translateY(1px)}.secondary{background:#292936;color:#f5f5fa;border:1px solid #414150;box-shadow:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1;min-width:0}
+input[type=number],select,textarea{width:100%;padding:11px 12px;border-radius:12px;border:1px solid #3a3a49;background:#101018;color:var(--text);margin:5px 0 12px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,59,74,.12)}textarea{min-height:84px;resize:vertical}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{background:#101018;padding:12px;border:1px solid var(--line);border-radius:13px}.stat b{font-size:20px;color:var(--accent)}
+.hidden{display:none!important}.notice{font-size:12px}a{color:var(--accent2)}footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
+#bar{background:linear-gradient(90deg,var(--accent),#ff8790)!important;border-radius:10px;transition:width .3s}#percent{color:var(--accent2);font-size:20px}
+@media(max-width:520px){header{padding:24px 16px 20px}main{width:calc(100% - 20px);padding-top:10px}.card{border-radius:16px;margin:10px 0;padding:14px}.grid{gap:5px}.day{min-height:49px;padding:6px 0;border-radius:9px;font-size:13px}.day small{font-size:8px}.row{gap:8px}.row button{width:100%;flex-basis:100%}.stats{gap:8px}h2{font-size:16px}button{min-height:44px}}
+@media(max-width:360px){.day{font-size:12px;min-height:45px}.day small{font-size:7px}.stats{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style></head>
 <body><header><main><h1>برنامه ۳۰ روزه کلیستنیکس</h1><p>تمرین خانگی · روزی ۲۰ تا ۳۰ دقیقه · ثبت پیشرفت</p></main></header>
 <main>
