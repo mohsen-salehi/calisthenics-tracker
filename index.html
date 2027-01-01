@@ -394,28 +394,28 @@ const guideData=[
 function exerciseArt(name,large=false){
 const n=name.toLowerCase();
 const items=[
-["بارفیکس","pull","pull","آویزان شو؛ آرنج‌ها را به سمت پهلو و پایین بکش."],
-["شنا","push","push","بدن یک‌تکه؛ سینه را کنترل‌شده پایین ببر و زمین را فشار بده."],
-["زیربغل خم دمبل","row","row","از مفصل لگن خم شو؛ دمبل‌ها را کنار پهلو بکش."],
-["اسکوات با کش","squat","squat","لگن را عقب بده؛ زانوها هم‌جهت پنجه‌ها."],
-["لانج عقب","lunge","lunge","قدم به عقب؛ تنه بلند و زانوی جلو پایدار."],
-["پل باسن","bridge","bridge","با فشار پاشنه‌ها لگن را بالا بیاور."],
-["کرانچ معکوس","reverse-crunch","reverse-crunch","با جمع‌کردن لگن، زانوها را آرام به سمت تنه بیاور."],
-["ددباگ","deadbug","deadbug","دست و پای مخالف را دور کن؛ کمر ثابت."],
-["پرس سرشانه","press","press","دمبل‌ها را بدون قوس‌دادن کمر بالای سر ببر."],
-["نشر جانب","raise","raise","دست‌ها را تا ارتفاع شانه بالا بیاور."],
-["جلو بازو","curl","curl","آرنج کنار تنه ثابت؛ ساعد را بالا بیاور."],
-["راه رفتن طرفین با کش","band-walk","band-walk","قدم‌های کوتاه جانبی؛ زانوها نرم و هم‌جهت."],
-["پلانک بغل","side-plank","side-plank","شانه و لگن روی هم؛ لگن را بالا نگه دار."],
-["پلانک","plank","plank","سر، تنه و لگن در یک خط؛ شکم را سفت کن."],
-["جک بدون پرش","step-jack","step-jack","پاها را یکی‌یکی باز کن و دست‌ها را بالا ببر."],
-["کوهنوردی آرام","climber","climber","در حالت شنا، زانوها را یکی‌یکی جلو بیاور."],
-["برد داگ","bird-dog","bird-dog","دست و پای مخالف را در امتداد تنه دراز کن."]
+["بارفیکس","pull","آویزان شو؛ آرنج‌ها را به سمت پهلو و پایین بکش."],
+["شنا","push","بدن یک‌تکه؛ سینه را کنترل‌شده پایین ببر و زمین را فشار بده."],
+["زیربغل خم دمبل","row","از مفصل لگن خم شو؛ دمبل‌ها را کنار پهلو بکش."],
+["اسکوات با کش","squat","لگن را عقب بده؛ زانوها هم‌جهت پنجه‌ها."],
+["لانج عقب","lunge","قدم به عقب؛ تنه بلند و زانوی جلو پایدار."],
+["پل باسن","bridge","با فشار پاشنه‌ها لگن را بالا بیاور."],
+["کرانچ معکوس","crunch","با جمع‌کردن لگن، زانوها را آرام به سمت تنه بیاور."],
+["ددباگ","deadbug","دست و پای مخالف را دور کن؛ کمر ثابت."],
+["پرس سرشانه","press","دمبل‌ها را بدون قوس‌دادن کمر بالای سر ببر."],
+["نشر جانب","raise","دست‌ها را تا ارتفاع شانه بالا بیاور."],
+["جلو بازو","curl","آرنج کنار تنه ثابت؛ ساعد را بالا بیاور."],
+["راه رفتن طرفین با کش","band","قدم‌های کوتاه جانبی؛ زانوها نرم و هم‌جهت."],
+["پلانک بغل","side","شانه و لگن روی هم؛ لگن را بالا نگه دار."],
+["پلانک","plank","سر، تنه و لگن در یک خط؛ شکم را سفت کن."],
+["جک بدون پرش","jack","پاها را یکی‌یکی باز کن و دست‌ها را بالا ببر."],
+["کوهنوردی آرام","climber","در حالت شنا، زانوها را یکی‌یکی جلو بیاور."],
+["برد داگ","bird","دست و پای مخالف را در امتداد تنه دراز کن."]
 ];
 const item=items.find(x=>n.includes(x[0]))||items[13];
-const [label,key,cls,caption]=item;
+const [label,cls,caption]=item;
 const size=large?" is-large":"";
-return '<div class="exercise-demo '+cls+size+'" role="img" aria-label="'+label+'؛ نمایش شماتیک متحرک"><span class="demo-floor"></span><span class="demo-equipment"></span><div class="demo-person"><i class="demo-head"></i><i class="demo-neck"></i><i class="demo-torso"></i><i class="demo-arm demo-arm-a"></i><i class="demo-arm demo-arm-b"></i><i class="demo-leg demo-leg-a"></i><i class="demo-leg demo-leg-b"></i></div><span class="demo-motion-hint">'+(large?caption:"نمایش حرکت")+'</span></div>';
+return '<div class="exercise-demo motion-scene '+cls+size+'" role="img" aria-label="'+label+'؛ نمایش شماتیک متحرک"><span class="motion-glow"></span><span class="motion-floor"></span><span class="motion-equipment"></span><div class="motion-person"><i class="m-head"></i><i class="m-neck"></i><i class="m-torso"></i><i class="m-arm m-arm-left"></i><i class="m-arm m-arm-right"></i><i class="m-leg m-leg-left"></i><i class="m-leg m-leg-right"></i></div><span class="motion-label">'+(large?caption:"نمایش حرکت")+'</span></div>';
 }
 const titles={A:"جلسه A",B:"جلسه B",C:"جلسه C",D:"جلسه D",R:"ریکاوری / استراحت"};
 let data={days:{},weeks:{}},selected=1,db=null;
