@@ -300,6 +300,7 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
 .exercise-diagram .torso{stroke:#ff647b;stroke-width:9;stroke-linecap:round;fill:none}
 .exercise-diagram .limb{stroke:#f1c5a8;stroke-width:7;stroke-linecap:round;fill:none}
 .exercise-diagram .diagram-body circle{fill:#f1c5a8;stroke:#25212a;stroke-width:1}
+.exercise-diagram .diagram-head{fill:#f1c5a8;stroke:#25212a;stroke-width:1.5}
 .exercise-diagram .equipment{stroke:#ff8293;stroke-width:4;stroke-linecap:round;fill:none}
 .exercise-diagram .floor-line{stroke:#777987;stroke-width:1.5;stroke-dasharray:3 3;fill:none}
 .exercise-diagram .band-line{stroke:#ff7186;stroke-width:2.5;fill:none}
@@ -411,10 +412,10 @@ const entries=[
 ];
 const entry=entries.find(x=>n.includes(x[0]))||entries[13];
 const [label,key,caption]=entry;
-const draw=p=>{const [h,sh,el,wr,hip,kn,an]=p;const line=(a,b,c)=>'<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" class="'+c+'"/>';const dot=a=>'<circle cx="'+a[0]+'" cy="'+a[1]+'" r="3"/>';return '<g class="diagram-body">'+line(sh,hip,"torso")+line(sh,el,"limb")+line(el,wr,"limb")+line(hip,kn,"limb")+line(kn,an,"limb")+dot(h)+dot(sh)+dot(el)+dot(wr)+dot(hip)+dot(kn)+dot(an)+'</g>'};
+const draw=p=>{const [h,sh,el,wr,hip,kn,an]=p;const line=(a,b,c)=>'<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" class="'+c+'"/>';const dot=a=>'<circle cx="'+a[0]+'" cy="'+a[1]+'" r="3"/>';return '<g class="diagram-body">'+line(sh,hip,"torso")+line(sh,el,"limb")+line(el,wr,"limb")+line(hip,kn,"limb")+line(kn,an,"limb")+'<circle class="diagram-head" cx="'+h[0]+'" cy="'+h[1]+'" r="6"/>'+dot(sh)+dot(el)+dot(wr)+dot(hip)+dot(kn)+dot(an)+'</g>'};
 const [a,b]=P[key];
 const equipment=key==="pull"?'<path d="M18 7H82" class="equipment"/><path d="M27 7v5M73 7v5" class="equipment"/>':["push","plank","climber","side","bird","bridge","crunch","deadbug"].includes(key)?'<path d="M8 76H104" class="floor-line"/>':key==="band"?'<path d="M42 49Q50 54 59 49" class="band-line"/>':"";
-return '<div class="exercise-diagram '+(large?'is-large':'')+'" role="img" aria-label="'+label+'؛ وضعیت شروع و پایان"><svg viewBox="0 0 240 96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'+equipment+'<g transform="translate(4 0)">'+draw(a)+'</g><g transform="translate(126 0)">'+draw(b)+'</g><path d="M105 43h25m-7-6 7 6-7 6" class="direction-arrow"/><text x="54" y="92" class="diagram-label">شروع</text><text x="176" y="92" class="diagram-label">پایان</text></svg><div class="diagram-caption">'+caption+'</div></div>';
+return '<div class="exercise-diagram '+(large?'is-large':'')+'" role="img" aria-label="'+label+'؛ وضعیت شروع و پایان"><svg viewBox="0 0 240 96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g transform="translate(4 0)">'+equipment+draw(a)+'</g><g transform="translate(126 0)">'+equipment+draw(b)+'</g><path d="M105 43h25m-7-6 7 6-7 6" class="direction-arrow"/><text x="54" y="92" class="diagram-label">شروع</text><text x="176" y="92" class="diagram-label">پایان</text></svg><div class="diagram-caption">'+caption+'</div></div>';
 }
 const titles={A:"جلسه A",B:"جلسه B",C:"جلسه C",D:"جلسه D",R:"ریکاوری / استراحت"};
 let data={days:{},weeks:{}},selected=1,db=null;
