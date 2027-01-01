@@ -37,6 +37,18 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
 <section class="card"><h2 id="dayTitle">روز ۱</h2><p id="dayType"></p><div id="workout"></div><div id="sessionFields" class="hidden"><label>انرژی امروز</label><select id="energy"><option value="">انتخاب کن</option><option>کم</option><option>متوسط</option><option>خوب</option></select><label>درد یا ناراحتی؟</label><select id="pain"><option>ندارم</option><option>خفیف</option><option>زیاد</option></select><label>یادداشت</label><textarea id="notes" placeholder="حس و عملکرد امروز..."></textarea><button id="complete">ثبت تکمیل روز</button></div><p id="restMsg" class="muted"></p></section>
 <section class="card"><h2>گزارش هفتگی</h2><p>اندازه‌ها را هفته‌ای یک‌بار ثبت کن.</p><div class="stats"><div><label>وزن (کیلوگرم)</label><input id="weight" type="number" step=".1"></div><div><label>دور شکم (سانتی‌متر)</label><input id="waist" type="number" step=".1"></div><div><label>بیشترین بارفیکس</label><input id="pullups" type="number"></div><div><label>بیشترین شنا</label><input id="pushups" type="number"></div></div><button id="saveWeek">ذخیره گزارش هفته</button><div id="weeklyHistory" class="notice"></div></section>
 <section class="card"><h2>پشتیبان اطلاعات</h2><div class="row"><button class="secondary" id="export">خروجی گرفتن (JSON)</button><button class="secondary" id="importBtn">بازیابی فایل</button><input id="importFile" type="file" accept="application/json" class="hidden"></div><p class="notice" id="storageStatus">در حال آماده‌سازی فضای ذخیره‌سازی…</p><p class="notice">اطلاعات در IndexedDB همین مرورگر ذخیره می‌شود، نه در فضای ابری. برای انتقال به دستگاه دیگر از خروجی JSON و بازیابی استفاده کن.</p></section>
+<section class="card" id="coachCard">
+<h2>🤖 مربی من در ChatGPT</h2>
+<p>برای ادامه برنامه با همین مربی، خلاصه وضعیت تمرینت را آماده کن و در ChatGPT بفرست. اگر محدودیت پیام خوردی، همین متن را در گفت‌وگوی جدید بفرست.</p>
+<label for="coachQuestion">موضوعی که می‌خواهی با مربی مطرح کنی (اختیاری)</label>
+<textarea id="coachQuestion" placeholder="مثلاً برنامه هفته بعد را با توجه به پیشرفتم تنظیم کن..."></textarea>
+<div class="row">
+<button id="prepareCoach">ساخت پیام و کپی</button>
+<button class="secondary" id="openCoach">باز کردن ChatGPT</button>
+</div>
+<textarea id="coachPrompt" readonly placeholder="پیام آماده اینجا نمایش داده می‌شود..." style="margin-top:12px;min-height:180px"></textarea>
+<p class="notice">برای بررسی عکس بدن، عکس را مستقیماً در گفت‌وگوی ChatGPT پیوست کن؛ این سایت عکس را ذخیره یا ارسال نمی‌کند. ارزیابی عکس فقط بازخورد کلی ظاهری است، نه تشخیص پزشکی یا تخمین دقیق درصد چربی.</p>
+</section>
 <section class="card"><h2>یادآوری ایمنی</h2><p>۵ دقیقه گرم‌کردن انجام بده. فعلاً Muscle Up، حرکات انفجاری و دیپ عمیق انجام نده. اگر درد مفصلی یا شانه و آرنج داشتی تمرین را متوقف کن. کاهش چربی شکم موضعی نیست و به تغذیه و کاهش چربی کل بدن وابسته است.</p></section>
 <footer>ساخته‌شده برای پیگیری تمرین‌های خانگی</footer>
 </main>
@@ -79,6 +91,38 @@ async function initStorage(){try{db=await openDatabase();const saved=await readS
 function dayPlan(n){return schedule[(n-1)%7]}
 function render(){let done=Object.values(data.days).filter(x=>x.done).length;$("progressText").textContent=done+" از ۳۰ روز تکمیل شده";$("percent").textContent=Math.round(done/30*100)+"٪";$("bar").style.width=(done/30*100)+"%";$("calendar").innerHTML="";for(let n=1;n<=30;n++){let d=document.createElement("button");d.className="day"+(selected===n?" active":"")+(data.days[n]?.done?" done":"");d.innerHTML=n+"<small>"+(data.days[n]?.done?"✓":titles[dayPlan(n)])+"</small>";d.onclick=()=>{selected=n;render()};$("calendar").append(d)}let type=dayPlan(selected);$("dayTitle").textContent="روز "+selected;$("dayType").textContent=titles[type];$("workout").innerHTML="";$("sessionFields").classList.toggle("hidden",type==="R");$("restMsg").textContent=type==="R"?"امروز استراحت یا پیاده‌روی سبک و حرکات کششی ملایم.":"";if(type!=="R"){plans[type].items.forEach((item,i)=>{let div=document.createElement("div");div.className="exercise";let cb=document.createElement("input");cb.type="checkbox";cb.checked=!!data.days[selected]?.checks?.[i];cb.onchange=()=>{data.days[selected]??={checks:[]};data.days[selected].checks??=[];data.days[selected].checks[i]=cb.checked;save()};let lab=document.createElement("label");lab.textContent=item;let meta=guideData.find(g=>item.startsWith(g[0]));let toggle=document.createElement("button");toggle.className="guide-toggle";toggle.textContent="راهنمای اجرا";toggle.type="button";let panel=document.createElement("div");panel.className="guide";if(meta){let head=document.createElement("div");head.className="guide-head";let figure=document.createElement("div");figure.className="guide-figure";figure.textContent=meta[1];let desc=document.createElement("div");let strong=document.createElement("strong");strong.textContent="فرم صحیح حرکت";let p=document.createElement("p");p.textContent=meta[2];desc.append(strong,p);head.append(figure,desc);let ul=document.createElement("ul");meta[3].forEach(t=>{let li=document.createElement("li");li.textContent=t;ul.append(li)});panel.append(head,ul)}toggle.onclick=()=>{panel.classList.toggle("open");toggle.textContent=panel.classList.contains("open")?"بستن راهنما":"راهنمای اجرا"};div.append(cb,lab,toggle,panel);$("workout").append(div)})}let rec=data.days[selected]||{};$("energy").value=rec.energy||"";$("pain").value=rec.pain||"ندارم";$("notes").value=rec.notes||"";$("complete").textContent=rec.done?"ثبت مجدد":"ثبت تکمیل روز";$("weekTitle").textContent="هفته "+Math.ceil(selected/7);renderWeeks()}
 function renderWeeks(){$("weeklyHistory").innerHTML=Object.entries(data.weeks).sort((a,b)=>a[0]-b[0]).map(([w,v])=>"هفته "+w+": وزن "+(v.weight||"—")+" · دور شکم "+(v.waist||"—")+" · بارفیکس "+(v.pullups||"—")+" · شنا "+(v.pushups||"—")).join("<br>")}
+function buildCoachPrompt(){
+const completed=Object.entries(data.days||{}).filter(([_,v])=>v?.done).map(([d,v])=>({day:d,energy:v.energy||"ثبت نشده",pain:v.pain||"ثبت نشده",notes:v.notes||""}));
+const weeks=Object.entries(data.weeks||{}).map(([w,v])=>({week:w,...v}));
+const checked=Object.entries(data.days||{}).map(([d,v])=>({day:d,completedExercises:(v?.checks||[]).filter(Boolean).length,totalExercises:(plans[dayPlan(Number(d))]?.items||[]).length}));
+const question=$("coachQuestion").value.trim();
+return `سلام. تو مربی کلیستنیکس من هستی. لطفاً بر اساس اطلاعات زیر به من کمک کن و قبل از تغییر شدید برنامه، درباره درد یا محدودیت‌ها سؤال کن.
+
+مشخصات و تجهیزات:
+- سابقه قبلی: سطح حرفه‌ای و توانایی Muscle Up، اما بعد از وقفه در حال بازگشت تدریجی هستم.
+- تمرین در خانه، ۲۰ تا ۳۰ دقیقه.
+- تجهیزات: بارفیکس، مت، کش حلقه‌ای کوتاه حدود ۳۰ سانتی‌متر، دو دمبل ۲ کیلویی.
+- هدف: کاهش چربی کلی بدن و شکم، برگشت قدرت و عضله و آمادگی تدریجی برای Muscle Up.
+- برنامه فعلی: چرخه A بالاتنه، B پا و شکم، استراحت، C سرشانه و بازو، استراحت، D فول‌بادی سبک، استراحت.
+- فعلاً از Muscle Up، حرکات انفجاری و دیپ عمیق پرهیز می‌کنم. ایمنی شانه و آرنج مهم است.
+
+پیشرفت ثبت‌شده:
+تعداد روزهای تکمیل‌شده: ${completed.length} از ۳۰.
+جزئیات روزها: ${JSON.stringify(completed)}
+تعداد تکرارهای تمرین تیک‌خورده در هر روز: ${JSON.stringify(checked)}
+گزارش‌های هفتگی: ${JSON.stringify(weeks)}
+
+درخواست فعلی من:
+${question||"وضعیتم را بررسی کن و پیشنهاد مشخص و ایمن برای ادامه تمرین بده."}
+
+لطفاً پاسخ را فارسی، عملی و متناسب با تجهیزاتم بده. اگر عکس بدن پیوست کرده‌ام، فقط بازخورد کلی و غیرپزشکی بده و از ادعای درصد چربی دقیق خودداری کن. اگر اطلاعاتی برای برنامه‌ریزی کم است، سؤال ضروری را بپرس.`;
+}
+async function copyCoachPrompt(){
+const prompt=buildCoachPrompt();$("coachPrompt").value=prompt;
+try{await navigator.clipboard.writeText(prompt);alert("پیام مربی کپی شد؛ در ChatGPT جای‌گذاری کن.")}catch{ $("coachPrompt").focus();$("coachPrompt").select();alert("متن آماده شد؛ آن را کپی کن.")}
+}
+$("prepareCoach").onclick=copyCoachPrompt;
+$("openCoach").onclick=()=>{const prompt=buildCoachPrompt();$("coachPrompt").value=prompt;window.open("https://chatgpt.com/","_blank","noopener");copyCoachPrompt()};
 $("complete").onclick=()=>{let type=dayPlan(selected);data.days[selected]??={checks:[]};data.days[selected].done=true;data.days[selected].energy=$("energy").value;data.days[selected].pain=$("pain").value;data.days[selected].notes=$("notes").value;save()};
 $("saveWeek").onclick=()=>{let w=Math.ceil(selected/7);data.weeks[w]={weight:$("weight").value,waist:$("waist").value,pullups:$("pullups").value,pushups:$("pushups").value};save();alert("گزارش هفته ذخیره شد")};
 $("export").onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="calisthenics-progress.json";a.click();URL.revokeObjectURL(a.href)};
