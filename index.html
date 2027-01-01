@@ -415,7 +415,8 @@ const items=[
 const item=items.find(x=>n.includes(x[0]))||items[13];
 const [label,cls,caption]=item;
 const size=large?" is-large":"";
-return '<div class="exercise-demo motion-scene '+cls+size+'" role="img" aria-label="'+label+'؛ نمایش شماتیک متحرک"><span class="motion-glow"></span><span class="motion-floor"></span><span class="motion-equipment"></span><div class="motion-person"><i class="m-head"></i><i class="m-neck"></i><i class="m-torso"></i><i class="m-arm m-arm-left"></i><i class="m-arm m-arm-right"></i><i class="m-leg m-leg-left"></i><i class="m-leg m-leg-right"></i></div><span class="motion-label">'+(large?caption:"نمایش حرکت")+'</span></div>';
+const floor=["push","plank","climber","side","bird"].includes(cls)?" floor":"";
+return '<div class="exercise-demo motion-scene '+cls+floor+size+'" role="img" aria-label="'+label+'؛ نمایش شماتیک متحرک"><span class="motion-glow"></span><span class="motion-floor"></span><span class="motion-equipment"></span><div class="motion-person"><i class="m-head"></i><i class="m-neck"></i><i class="m-torso"></i><i class="m-arm m-arm-left"></i><i class="m-arm m-arm-right"></i><i class="m-leg m-leg-left"></i><i class="m-leg m-leg-right"></i></div><span class="motion-label">'+(large?caption:"نمایش حرکت")+'</span></div>';
 }
 const titles={A:"جلسه A",B:"جلسه B",C:"جلسه C",D:"جلسه D",R:"ریکاوری / استراحت"};
 let data={days:{},weeks:{}},selected=1,db=null;
