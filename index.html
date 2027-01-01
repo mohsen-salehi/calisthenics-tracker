@@ -49,6 +49,13 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
 <textarea id="coachPrompt" readonly placeholder="پیام آماده اینجا نمایش داده می‌شود..." style="margin-top:12px;min-height:180px"></textarea>
 <p class="notice">برای بررسی عکس بدن، عکس را مستقیماً در گفت‌وگوی ChatGPT پیوست کن؛ این سایت عکس را ذخیره یا ارسال نمی‌کند. ارزیابی عکس فقط بازخورد کلی ظاهری است، نه تشخیص پزشکی یا تخمین دقیق درصد چربی.</p>
 </section>
+<section class="card" id="coachCard">
+<h2>مربی من در ChatGPT</h2>
+<p>برای ادامه برنامه، بررسی پیشرفت یا گرفتن برنامه جدید، خلاصه وضعیتت را همراه خودت به ChatGPT ببر.</p>
+<div class="row"><button id="openCoach">ادامه گفتگو با مربی</button><button class="secondary" id="copyCoach">فقط کپی خلاصه پیشرفت</button></div>
+<p class="notice" id="coachStatus">با زدن دکمه، خلاصه تمرین‌ها و اندازه‌های ثبت‌شده آماده کپی می‌شود؛ بعد ChatGPT باز می‌شود تا متن را آنجا بفرستی.</p>
+<p class="notice">عکس بدن را فقط داخل گفت‌وگوی ChatGPT و با انتخاب خودت ارسال کن. این اپ عکس را ذخیره یا ارسال نمی‌کند.</p>
+</section>
 <section class="card"><h2>یادآوری ایمنی</h2><p>۵ دقیقه گرم‌کردن انجام بده. فعلاً Muscle Up، حرکات انفجاری و دیپ عمیق انجام نده. اگر درد مفصلی یا شانه و آرنج داشتی تمرین را متوقف کن. کاهش چربی شکم موضعی نیست و به تغذیه و کاهش چربی کل بدن وابسته است.</p></section>
 <footer>ساخته‌شده برای پیگیری تمرین‌های خانگی</footer>
 </main>
@@ -127,5 +134,10 @@ $("complete").onclick=()=>{let type=dayPlan(selected);data.days[selected]??={che
 $("saveWeek").onclick=()=>{let w=Math.ceil(selected/7);data.weeks[w]={weight:$("weight").value,waist:$("waist").value,pullups:$("pullups").value,pushups:$("pushups").value};save();alert("گزارش هفته ذخیره شد")};
 $("export").onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="calisthenics-progress.json";a.click();URL.revokeObjectURL(a.href)};
 $("importBtn").onclick=()=>$("importFile").click();$("importFile").onchange=async e=>{try{data=JSON.parse(await e.target.files[0].text());save();alert("اطلاعات بازیابی شد")}catch{alert("فایل معتبر نیست")}};
+
+function coachSummary(){const completed=Object.entries(data.days||{}).filter(([_,v])=>v.done).map(([d])=>d);const logs=Object.entries(data.days||{}).sort((a,b)=>Number(a[0])-Number(b[0])).map(([d,v])=>{const p=dayPlan(Number(d));return "روز "+d+" ("+titles[p]+"): "+(v.done?"تکمیل‌شده":"ناتمام")+"؛ انرژی: "+(v.energy||"ثبت‌نشده")+"؛ درد: "+(v.pain||"ثبت‌نشده")+"؛ یادداشت: "+(v.notes||"—")}).join("\\n");const weeks=Object.entries(data.weeks||{}).sort((a,b)=>Number(a[0])-Number(b[0])).map(([w,v])=>"هفته "+w+": وزن "+(v.weight||"—")+" کیلو، دور شکم "+(v.waist||"—")+" سانتی‌متر، بارفیکس "+(v.pullups||"—")+"، شنا "+(v.pushups||"—")).join("\\n");return "من از اپ کلیستنیکس ۳۰ روزه‌ام آمده‌ام و می‌خواهم همین‌جا با تو ادامه بدهم. لطفاً بر اساس اطلاعات زیر مربی من باش و برنامه را با سابقه و پیشرفتم تنظیم کن.\n\nتجهیزات: بارفیکس خانگی، کش مینی‌لوپ کوتاه حدود ۳۰ سانتی‌متر و دو دمبل ۲ کیلویی.\nزمان تمرین: ۲۰ تا ۳۰ دقیقه در خانه.\nسابقه: قبلاً سطح حرفه‌ای و توانایی Muscle Up داشتم، بعد وقفه دارم و می‌خواهم تدریجی برگردم.\nهدف: کاهش چربی کلی بدن، برگشت قدرت و عضله و آمادگی ایمن برای Muscle Up.\n\nروزهای تکمیل‌شده: "+(completed.join("، ")||"هنوز موردی ثبت نشده")+" از ۳۰.\n\nثبت روزانه:\n"+(logs||"هنوز داده‌ای ثبت نشده.")+"\n\nاندازه‌گیری‌های هفتگی:\n"+(weeks||"هنوز اندازه‌گیری ثبت نشده.")+"\n\nلطفاً اول وضعیت فعلی‌ام را خلاصه کن، سپس قدم بعدی برنامه را پیشنهاد بده. درد یا ناراحتی ثبت‌شده را جدی بگیر و تا آماده‌شدن تدریجی، تمرین انفجاری یا Muscle Up تجویز نکن."; }
+async function copyCoachContext(){const text=coachSummary();try{await navigator.clipboard.writeText(text);$("coachStatus").textContent="خلاصه پیشرفت کپی شد. حالا آن را در گفت‌وگوی ChatGPT جای‌گذاری و ارسال کن."}catch(e){const t=document.createElement("textarea");t.value=text;document.body.append(t);t.select();const ok=document.execCommand("copy");t.remove();$("coachStatus").textContent=ok?"خلاصه پیشرفت کپی شد. آن را در ChatGPT جای‌گذاری کن.":"کپی خودکار ممکن نشد؛ از دکمه کپی دوباره تلاش کن."}}
+$("copyCoach").onclick=copyCoachContext;
+$("openCoach").onclick=()=>{window.open("https://chatgpt.com/","_blank","noopener");copyCoachContext()};
 if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));initStorage();
 </script></body></html>
