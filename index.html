@@ -293,27 +293,35 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
 .motion-scene.is-large{width:100%;height:150px;min-height:150px}
 @media(max-width:520px){.exercise-identity.exercise-art{display:block!important;width:88px;height:70px;min-width:88px;min-height:0;padding:0}.exercise-identity.exercise-art>.motion-scene{width:100%;height:100%;min-height:0}}
 
-/* Exercise diagrams: clean two-pose instructional vectors */
-.exercise-identity.exercise-art{display:block!important;position:relative;grid-area:art;width:104px;height:76px;min-width:104px;min-height:0;padding:0;overflow:hidden;border:1px solid rgba(255,255,255,.09);border-radius:15px;background:linear-gradient(145deg,#25212a,#171922)}
-.exercise-diagram{width:100%;height:100%;position:relative;display:flex;flex-direction:column;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,rgba(255,83,104,.13),transparent 65%)}
-.exercise-diagram svg{display:block;width:100%;height:calc(100% - 15px);overflow:visible}
+/* Premium instructional exercise plates */
+.exercise-identity.exercise-art{display:block!important;position:relative;grid-area:art;width:116px;height:88px;min-width:116px;min-height:0;padding:0;overflow:hidden;border:1px solid rgba(255,255,255,.1);border-radius:16px;background:#151720}
+.exercise-diagram{width:100%;height:100%;position:relative;display:flex;flex-direction:column;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,rgba(255,83,104,.13),transparent 70%),linear-gradient(145deg,#22232d,#151720)}
+.exercise-diagram svg{display:block;width:100%;height:100%;overflow:visible}
+.exercise-diagram .pose-panel{fill:rgba(255,255,255,.025);stroke:rgba(255,255,255,.075);stroke-width:.8}
+.exercise-diagram .pose-tag{font:600 6px sans-serif;letter-spacing:.5px;fill:#b9bac5}
+.exercise-diagram .human{filter:drop-shadow(0 2px 2px rgba(0,0,0,.24))}
 .exercise-diagram .torso{stroke:#ff647b;stroke-width:9;stroke-linecap:round;fill:none}
-.exercise-diagram .limb{stroke:#f1c5a8;stroke-width:7;stroke-linecap:round;fill:none}
-.exercise-diagram .diagram-body circle{fill:#f1c5a8;stroke:#25212a;stroke-width:1}
-.exercise-diagram .diagram-head{fill:#f1c5a8;stroke:#25212a;stroke-width:1.5}
-.exercise-diagram .equipment{stroke:#ff8293;stroke-width:4;stroke-linecap:round;fill:none}
-.exercise-diagram .floor-line{stroke:#777987;stroke-width:1.5;stroke-dasharray:3 3;fill:none}
-.exercise-diagram .band-line{stroke:#ff7186;stroke-width:2.5;fill:none}
-.exercise-diagram .direction-arrow{stroke:#ff7186;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none;stroke-dasharray:4 3;animation:diagram-flow 1.4s linear infinite}
-.exercise-diagram .diagram-label{font-size:7px;fill:#d8d4dc;text-anchor:middle}
+.exercise-diagram .arm,.exercise-diagram .forearm,.exercise-diagram .thigh,.exercise-diagram .shin{stroke:url(#human-pull);stroke-width:6.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.exercise-diagram .forearm{stroke:#eab69f;stroke-width:6.2}
+.exercise-diagram .thigh{stroke:#f2c2a8;stroke-width:8}
+.exercise-diagram .shin{stroke:#e8b39b;stroke-width:6.5}
+.exercise-diagram .neck{stroke:#eab69f;stroke-width:4.2;stroke-linecap:round}
+.exercise-diagram .head{fill:#f2c4a8;stroke:#ffe0cf;stroke-width:.8}
+.exercise-diagram .pelvis{fill:none;stroke:#ff647b;stroke-width:5;stroke-linecap:round}
+.exercise-diagram .joint{fill:#ffe0ce;stroke:#bd8579;stroke-width:.8}
+.exercise-diagram .shoe{fill:#ff647b;stroke:#ffd4c2;stroke-width:.6}
+.exercise-diagram .gear{stroke:#ff8798;stroke-width:2.2;stroke-linecap:round;fill:none}
+.exercise-diagram .floor{stroke:#747987;stroke-width:1.5;stroke-dasharray:3 3;fill:none}
+.exercise-diagram .band{stroke:#ff7186;stroke-width:2;fill:none}
+.exercise-diagram .diagram-arrow{stroke:#ff7186;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;fill:none;stroke-dasharray:3 3;animation:diagram-flow 1.3s linear infinite}
 .exercise-diagram .diagram-caption{display:none}
-.exercise-diagram.is-large{height:156px;border:1px solid rgba(255,255,255,.08);border-radius:15px}
-.exercise-diagram.is-large svg{height:112px}
-.exercise-diagram.is-large .diagram-caption{display:block;text-align:center;font-size:11px;line-height:1.7;color:#e9dfe3;padding:0 8px 7px}
+.exercise-diagram.is-large{height:204px;border:1px solid rgba(255,255,255,.09);border-radius:18px}
+.exercise-diagram.is-large svg{height:160px}
+.exercise-diagram.is-large .diagram-caption{display:block;text-align:center;font-size:12px;line-height:1.8;color:#eee1e5;padding:0 12px 9px}
 .exercise-identity.exercise-art>.exercise-diagram{position:absolute;inset:0}
-@media(max-width:520px){.exercise-identity.exercise-art{width:88px;height:70px;min-width:88px}.exercise-diagram.is-large{height:150px}}
-@keyframes diagram-flow{to{stroke-dashoffset:-14}}
-@media(prefers-reduced-motion:reduce){.exercise-diagram .direction-arrow{animation:none}}
+@media(max-width:520px){.exercise-identity.exercise-art{width:94px;height:78px;min-width:94px}.exercise-diagram.is-large{height:190px}.exercise-diagram.is-large svg{height:148px}}
+@keyframes diagram-flow{to{stroke-dashoffset:-12}}
+@media(prefers-reduced-motion:reduce){.exercise-diagram .diagram-arrow{animation:none}}
 </style></head>
 <body><header class="hero"><main>
 <div class="topline"><span class="brand-mark">C</span><span>CALISTHENICS / 30 DAYS</span><span class="live-pill">● برنامه فعال</span></div>
@@ -400,22 +408,29 @@ climber:[[[18,31],[32,37],[38,49],[43,59],[65,42],[82,44],[101,46]],[[18,31],[32
 bird:[[[30,35],[40,43],[29,50],[22,57],[61,48],[74,60],[81,72]],[[30,35],[40,43],[20,34],[10,28],[61,48],[80,38],[95,29]]]
 };
 const entries=[
-["بارفیکس","pull","آویزان شدن و کشیدن سینه به سمت میله"],["شنا","push","بدن یک‌تکه؛ پایین رفتن کنترل‌شده و باز کردن آرنج"],
-["زیربغل خم دمبل","row","خم از مفصل لگن؛ کشیدن دمبل به کنار تنه"],["اسکوات با کش","squat","عقب بردن لگن و خم شدن زانوها در راستای پنجه"],
-["لانج عقب","lunge","قدم به عقب و پایین رفتن کنترل‌شده"],["پل باسن","bridge","بالا آوردن لگن با فشار پاشنه و انقباض باسن"],
-["کرانچ معکوس","crunch","جمع کردن لگن به سمت دنده‌ها؛ بدون تاب دادن پا"],["ددباگ","deadbug","باز کردن دست و پای مخالف با کمر خنثی"],
-["پرس سرشانه","press","بالا بردن دمبل‌ها بدون قوس دادن کمر"],["نشر جانب","raise","بالا آوردن دست‌ها تا حدود ارتفاع شانه"],
-["جلو بازو","curl","خم کردن آرنج بدون جلو و عقب بردن بازو"],["راه رفتن طرفین با کش","band","قدم جانبی کوتاه با زانوهای کمی خم"],
-["پلانک بغل","side","نگه داشتن بدن در یک خط و بالا آوردن لگن"],["پلانک","plank","حفظ خط مستقیم سر تا پاشنه"],
-["جک بدون پرش","jack","باز و بسته کردن دست و پا بدون پرش"],["کوهنوردی آرام","climber","آوردن متناوب زانو به سمت سینه با لگن ثابت"],
-["برد داگ","bird","دراز کردن دست و پای مخالف بدون چرخش لگن"]
+["بارفیکس","pull","از آویزان، آرنج‌ها را به سمت پایین بکش و بدن را کنترل کن."],["شنا","push","سر، تنه و لگن یک خط؛ سینه را با کنترل پایین ببر."],
+["زیربغل خم دمبل","row","از لگن خم شو؛ دمبل را نزدیک پهلو بالا بکش."],["اسکوات با کش","squat","لگن را عقب بده و زانوها را هم‌جهت پنجه نگه دار."],
+["لانج عقب","lunge","یک قدم به عقب؛ هر دو زانو را با کنترل خم کن."],["پل باسن","bridge","با فشار پاشنه‌ها لگن را بالا بیاور؛ کمر را بیش‌ازحد قوس نده."],
+["کرانچ معکوس","crunch","با جمع کردن لگن، زانوها را به سمت تنه نزدیک کن."],["ددباگ","deadbug","دست و پای مخالف را دور کن؛ کمر و لگن ثابت بمانند."],
+["پرس سرشانه","press","دمبل‌ها را در مسیر کنترل‌شده بالای سر ببر."],["نشر جانب","raise","دست‌ها را تا حدود ارتفاع شانه بالا بیاور؛ شانه را بالا نکش."],
+["جلو بازو","curl","فقط آرنج را خم کن؛ بازو کنار تنه ثابت بماند."],["راه رفتن طرفین با کش","band","قدم کوتاه جانبی بردار؛ کش را تحت کشش نگه دار."],
+["پلانک بغل","side","لگن را بالا نگه دار و شانه و لگن را روی هم بچین."],["پلانک","plank","بدن را از سر تا پاشنه در یک خط نگه دار."],
+["جک بدون پرش","jack","بدون پرش، دست‌ها و پاها را باز و بسته کن."],["کوهنوردی آرام","climber","زانوها را یکی‌یکی به سمت سینه بیاور؛ لگن نچرخد."],
+["برد داگ","bird","دست و پای مخالف را در امتداد تنه دراز کن."]
 ];
-const entry=entries.find(x=>n.includes(x[0]))||entries[13];
-const [label,key,caption]=entry;
-const draw=p=>{const [h,sh,el,wr,hip,kn,an]=p;const line=(a,b,c)=>'<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" class="'+c+'"/>';const dot=a=>'<circle cx="'+a[0]+'" cy="'+a[1]+'" r="3"/>';return '<g class="diagram-body">'+line(sh,hip,"torso")+line(sh,el,"limb")+line(el,wr,"limb")+line(hip,kn,"limb")+line(kn,an,"limb")+'<circle class="diagram-head" cx="'+h[0]+'" cy="'+h[1]+'" r="6"/>'+dot(sh)+dot(el)+dot(wr)+dot(hip)+dot(kn)+dot(an)+'</g>'};
+const [label,key,caption]=entries.find(x=>n.includes(x[0]))||entries[13];
 const [a,b]=P[key];
-const equipment=key==="pull"?'<path d="M18 7H82" class="equipment"/><path d="M27 7v5M73 7v5" class="equipment"/>':["push","plank","climber","side","bird","bridge","crunch","deadbug"].includes(key)?'<path d="M8 76H104" class="floor-line"/>':key==="band"?'<path d="M42 49Q50 54 59 49" class="band-line"/>':"";
-return '<div class="exercise-diagram '+(large?'is-large':'')+'" role="img" aria-label="'+label+'؛ وضعیت شروع و پایان"><svg viewBox="0 0 240 96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g transform="translate(4 0)">'+equipment+draw(a)+'</g><g transform="translate(126 0)">'+equipment+draw(b)+'</g><path d="M105 43h25m-7-6 7 6-7 6" class="direction-arrow"/><text x="54" y="92" class="diagram-label">شروع</text><text x="176" y="92" class="diagram-label">پایان</text></svg><div class="diagram-caption">'+caption+'</div></div>';
+const body=(p)=>{const [h,sh,el,wr,hip,kn,an]=p;
+const ln=(u,v,c)=>'<path class="'+c+'" d="M'+u[0]+' '+u[1]+' L'+v[0]+' '+v[1]+'"/>';
+const joint=(u)=>'<circle class="joint" cx="'+u[0]+'" cy="'+u[1]+'" r="2.7"/>';
+const limb=ln(sh,el,"arm")+ln(el,wr,"forearm")+ln(hip,kn,"thigh")+ln(kn,an,"shin");
+return '<g class="human">'+ln(sh,hip,"torso")+limb+'<path class="neck" d="M'+h[0]+' '+(h[1]+5)+' L'+sh[0]+' '+(sh[1]-1)+'"/><circle class="head" cx="'+h[0]+'" cy="'+h[1]+'" r="5.8"/><path class="pelvis" d="M'+(hip[0]-4)+' '+(hip[1]-1)+' Q'+hip[0]+' '+(hip[1]+5)+' '+(hip[0]+5)+' '+(hip[1]-1)+'"/>'+[sh,el,wr,hip,kn].map(joint).join("")+'<circle class="shoe" cx="'+(an[0]+3)+'" cy="'+an[1]+'" r="2.6"/></g>'};
+const floor=["push","plank","climber","side","bird","bridge","crunch","deadbug"].includes(key);
+const bar=key==="pull";
+const dumbbell=["row","press","raise","curl"].includes(key);
+const gear=(x)=>bar?'<path class="gear" d="M'+(x+25)+' 13h54m-48 0v5m42-5v5"/>':floor?'<path class="floor" d="M'+(x+5)+' 129h112"/>':key==="band"?'<path class="band" d="M'+(x+43)+' 87q8 5 17 0"/>':dumbbell?'<g class="gear"><path d="M'+(x+29)+' 67h8m-4-4v8m29-4h8m-4-4v8"/></g>':"";
+const pose=(p,x,tag)=>'<g transform="translate('+x+' 0)"><rect class="pose-panel" x="1" y="2" width="136" height="145" rx="12"/><text class="pose-tag" x="12" y="17">'+tag+'</text>'+gear(0)+'<g transform="translate(12 21) scale(1.12 1.38)">'+body(p)+'</g></g>';
+return '<div class="exercise-diagram '+(large?'is-large':'')+'" role="img" aria-label="'+label+'؛ تصویر آموزشی وضعیت شروع و پایان"><svg viewBox="0 0 286 154" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="human-'+key+'" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd5bc"/><stop offset="1" stop-color="#df9e88"/></linearGradient></defs>'+pose(a,0,"01 / شروع")+pose(b,149,"02 / حرکت")+'<path class="diagram-arrow" d="M137 76h12m-4-4 4 4-4 4"/></svg><div class="diagram-caption">'+caption+'</div></div>';
 }
 const titles={A:"جلسه A",B:"جلسه B",C:"جلسه C",D:"جلسه D",R:"ریکاوری / استراحت"};
 let data={days:{},weeks:{}},selected=1,db=null;
