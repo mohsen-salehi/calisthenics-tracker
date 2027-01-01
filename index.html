@@ -430,8 +430,7 @@ line(px+4,py+1,kx+5,ky,"shorts back",6)+line(kx+5,ky,ax+6,ay,"limb back",5)+
 '</g>';
 };
 const equipment=kind==="pull"?'<path class="equip" d="M18 7H82 M24 7v5 M76 7v5"/>':kind==="push"||kind==="plank"||kind==="climber"||kind==="side"||kind==="bird"||kind==="bridge"||kind==="crunch"||kind==="deadbug"?'<path class="floorline" d="M7 79H93"/>':kind==="row"||kind==="press"||kind==="raise"||kind==="curl"?'<g class="weights"><rect x="30" y="45" width="5" height="9" rx="1"/><rect x="66" y="45" width="5" height="9" rx="1"/></g>':kind==="squat"||kind==="band"?'<path class="bandline" d="M35 67 Q50 73 67 67"/>':'<path class="floorline" d="M12 80H88"/>';
-const secondEquip=equipment.replace(/(M|H|V)(-?\d+(?:\.\d+)?)/g,(m,a,v)=>a+(Number(v)+110));
-const scene=(p,off)=>'<g transform="translate('+off+' 0)">'+(off===0?equipment:secondEquip)+draw(p,0)+'</g>';
+const scene=(p,off)=>'<g transform="translate('+off+' 0)">'+equipment+draw(p,0)+'</g>';
 return '<div class="exercise-demo instruction-plate'+(large?' is-large':'')+'" role="img" aria-label="'+label+'؛ دو مرحله شماتیک حرکت"><div class="plate-top"><span>راهنمای حرکت</span><span class="plate-index">01 / 02</span></div><svg viewBox="0 0 220 100" aria-hidden="true"><defs><linearGradient id="shirt-'+kind+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7b87"/><stop offset="1" stop-color="#e42e48"/></linearGradient></defs><rect class="pose-card" x="2" y="2" width="104" height="94" rx="9"/><rect class="pose-card" x="114" y="2" width="104" height="94" rx="9"/>'+scene(poses[0],0)+scene(poses[1],110)+'<path class="direction" d="M99 48h22m-6 -4 6 4 -6 4"/></svg><div class="plate-bottom"><span>شروع</span><span class="plate-caption">'+caption+'</span><span>حرکت</span></div></div>';
 }/* Rebuilt movement instruction plates */
 .exercise-art{background:transparent!important;border:0!important}
