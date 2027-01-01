@@ -78,6 +78,22 @@ footer{opacity:.7;padding:26px 0}
 @media(max-width:360px){h1{font-size:34px}.day{min-height:53px;font-size:12px}.day small{font-size:7px}}
 @media(prefers-reduced-motion:no-preference){.card{animation:rise-in .55s both}.card:nth-of-type(2){animation-delay:.04s}.card:nth-of-type(3){animation-delay:.08s}@keyframes rise-in{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}}
 @media(prefers-reduced-motion:reduce){.card{animation:none}}
+
+/* Floating translucent bottom navigation */
+html{scroll-padding-bottom:120px}
+body{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+#homeSection,#calendarSection,#workoutSection,#coachCard{scroll-margin-top:22px}
+.glass-dock{position:fixed;z-index:1000;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(440px,calc(100% - 28px));height:76px;padding:8px;display:grid;grid-template-columns:repeat(4,1fr);gap:5px;border:1px solid rgba(255,255,255,.13);border-radius:25px;background:rgba(30,30,35,.68);box-shadow:0 12px 45px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.11);backdrop-filter:blur(30px) saturate(180%);-webkit-backdrop-filter:blur(30px) saturate(180%)}
+.dock-item{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;padding:5px 3px;border:0;border-radius:17px;background:transparent;color:#9b9ba5;box-shadow:none;font-size:10px;font-weight:650;transition:background .22s ease,color .22s ease,transform .22s ease}
+.dock-item svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .22s ease}
+.dock-item span{line-height:1.35}
+.dock-item.is-active{color:#fff;background:linear-gradient(145deg,rgba(255,75,94,.22),rgba(255,75,94,.09));}
+.dock-item.is-active:before{content:"";position:absolute;top:3px;width:18px;height:2px;border-radius:4px;background:#ff5365;box-shadow:0 0 12px rgba(255,83,101,.7)}
+.dock-item.is-active svg{color:#ff7583;transform:translateY(-1px)}
+.dock-item:active{transform:scale(.94)}
+@media(min-width:700px){.glass-dock{bottom:22px}}
+@media(max-width:380px){.glass-dock{height:70px;width:calc(100% - 20px);bottom:calc(8px + env(safe-area-inset-bottom));border-radius:22px}.dock-item{font-size:9px}.dock-item svg{width:19px;height:19px}}
+@media(prefers-reduced-motion:reduce){.dock-item,.dock-item svg{transition:none}}
 </style></head>
 <body><header class="hero"><main>
 <div class="topline"><span class="brand-mark">C</span><span>CALISTHENICS / 30 DAYS</span><span class="live-pill">● برنامه فعال</span></div>
@@ -85,9 +101,9 @@ footer{opacity:.7;padding:26px 0}
 <div class="hero-meta"><span>⌁ تمرین خانگی</span><span>◷ روزی ۲۰–۳۰ دقیقه</span><span>↗ سطح بازگشت</span></div>
 </main></header>
 <main>
-<section class="card"><div class="row"><div><b id="weekTitle">هفته اول</b><p id="progressText">۰ از ۳۰ روز تکمیل شده</p></div><div style="text-align:left"><b id="percent">۰٪</b></div></div><div style="height:8px;background:#344438;border-radius:8px;overflow:hidden"><div id="bar" style="height:100%;width:0;background:var(--accent)"></div></div></section>
-<section class="card"><h2>تقویم ۳۰ روزه</h2><div class="grid" id="calendar"></div></section>
-<section class="card"><h2 id="dayTitle">روز ۱</h2><p id="dayType"></p><div id="workout"></div><div id="sessionFields" class="hidden"><label>انرژی امروز</label><select id="energy"><option value="">انتخاب کن</option><option>کم</option><option>متوسط</option><option>خوب</option></select><label>درد یا ناراحتی؟</label><select id="pain"><option>ندارم</option><option>خفیف</option><option>زیاد</option></select><label>یادداشت</label><textarea id="notes" placeholder="حس و عملکرد امروز..."></textarea><button id="complete">ثبت تکمیل روز</button></div><p id="restMsg" class="muted"></p></section>
+<section class="card" id="homeSection"><div class="row"><div><b id="weekTitle">هفته اول</b><p id="progressText">۰ از ۳۰ روز تکمیل شده</p></div><div style="text-align:left"><b id="percent">۰٪</b></div></div><div style="height:8px;background:#344438;border-radius:8px;overflow:hidden"><div id="bar" style="height:100%;width:0;background:var(--accent)"></div></div></section>
+<section class="card" id="calendarSection"><h2>تقویم ۳۰ روزه</h2><div class="grid" id="calendar"></div></section>
+<section class="card" id="workoutSection"><h2 id="dayTitle">روز ۱</h2><p id="dayType"></p><div id="workout"></div><div id="sessionFields" class="hidden"><label>انرژی امروز</label><select id="energy"><option value="">انتخاب کن</option><option>کم</option><option>متوسط</option><option>خوب</option></select><label>درد یا ناراحتی؟</label><select id="pain"><option>ندارم</option><option>خفیف</option><option>زیاد</option></select><label>یادداشت</label><textarea id="notes" placeholder="حس و عملکرد امروز..."></textarea><button id="complete">ثبت تکمیل روز</button></div><p id="restMsg" class="muted"></p></section>
 <section class="card"><h2>گزارش هفتگی</h2><p>اندازه‌ها را هفته‌ای یک‌بار ثبت کن.</p><div class="stats"><div><label>وزن (کیلوگرم)</label><input id="weight" type="number" step=".1"></div><div><label>دور شکم (سانتی‌متر)</label><input id="waist" type="number" step=".1"></div><div><label>بیشترین بارفیکس</label><input id="pullups" type="number"></div><div><label>بیشترین شنا</label><input id="pushups" type="number"></div></div><button id="saveWeek">ذخیره گزارش هفته</button><div id="weeklyHistory" class="notice"></div></section>
 <section class="card"><h2>پشتیبان اطلاعات</h2><div class="row"><button class="secondary" id="export">خروجی گرفتن (JSON)</button><button class="secondary" id="importBtn">بازیابی فایل</button><input id="importFile" type="file" accept="application/json" class="hidden"></div><p class="notice" id="storageStatus">در حال آماده‌سازی فضای ذخیره‌سازی…</p><p class="notice">اطلاعات در IndexedDB همین مرورگر ذخیره می‌شود، نه در فضای ابری. برای انتقال به دستگاه دیگر از خروجی JSON و بازیابی استفاده کن.</p></section>
 <section class="card" id="coachCard">
@@ -105,6 +121,12 @@ footer{opacity:.7;padding:26px 0}
 <section class="card"><h2>یادآوری ایمنی</h2><p>۵ دقیقه گرم‌کردن انجام بده. فعلاً Muscle Up، حرکات انفجاری و دیپ عمیق انجام نده. اگر درد مفصلی یا شانه و آرنج داشتی تمرین را متوقف کن. کاهش چربی شکم موضعی نیست و به تغذیه و کاهش چربی کل بدن وابسته است.</p></section>
 <footer>ساخته‌شده برای پیگیری تمرین‌های خانگی</footer>
 </main>
+<nav class="glass-dock" aria-label="ناوبری اصلی">
+<button class="dock-item is-active" data-target="homeSection" aria-label="خانه"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>خانه</span></button>
+<button class="dock-item" data-target="calendarSection" aria-label="تقویم"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span>تقویم</span></button>
+<button class="dock-item" data-target="workoutSection" aria-label="تمرین"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M3 9v6M18 7v10m3-8v6M6 12h12"/></svg><span>تمرین</span></button>
+<button class="dock-item" data-target="coachCard" aria-label="مربی"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 8.5 8.5 0 0 1-3.5-.8L4 20l1.2-3.6A7.2 7.2 0 0 1 4 12.5 7.5 7.5 0 0 1 12 5h.5a7.5 7.5 0 0 1 7.5 6.5Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg><span>مربی</span></button>
+</nav>
 <script>
 const plans={
 A:{name:"A · بالاتنه و بارفیکس",items:["بارفیکس ۳×۳ تا ۵ (در صورت نیاز کمک‌شده)","شنا ۳×۸ تا ۱۲","زیربغل خم دمبل ۲ کیلویی ۳×۱۲ تا ۱۵","پلانک ۳×۲۰ تا ۳۰ ثانیه"]},
@@ -181,5 +203,8 @@ $("saveWeek").onclick=()=>{let w=Math.ceil(selected/7);data.weeks[w]={weight:$("
 $("export").onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="calisthenics-progress.json";a.click();URL.revokeObjectURL(a.href)};
 $("importBtn").onclick=()=>$("importFile").click();$("importFile").onchange=async e=>{try{data=JSON.parse(await e.target.files[0].text());save();alert("اطلاعات بازیابی شد")}catch{alert("فایل معتبر نیست")}};
 
+document.querySelectorAll(".dock-item").forEach(item=>item.addEventListener("click",()=>{const target=document.getElementById(item.dataset.target);if(target){target.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});document.querySelectorAll(".dock-item").forEach(x=>x.classList.toggle("is-active",x===item));}}));
+const dockSections=["homeSection","calendarSection","workoutSection","coachCard"].map(id=>document.getElementById(id));
+if("IntersectionObserver"in window){const dockObserver=new IntersectionObserver(entries=>{const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(visible){document.querySelectorAll(".dock-item").forEach(item=>item.classList.toggle("is-active",item.dataset.target===visible.target.id));}},{rootMargin:"-18% 0px -58% 0px",threshold:[0,.15,.35,.6]});dockSections.forEach(section=>section&&dockObserver.observe(section));}
 if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));initStorage();
 </script></body></html>
