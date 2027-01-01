@@ -293,35 +293,40 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
 .motion-scene.is-large{width:100%;height:150px;min-height:150px}
 @media(max-width:520px){.exercise-identity.exercise-art{display:block!important;width:88px;height:70px;min-width:88px;min-height:0;padding:0}.exercise-identity.exercise-art>.motion-scene{width:100%;height:100%;min-height:0}}
 
-/* Premium instructional exercise plates */
+/* Premium illustrated exercise cards */
 .exercise-identity.exercise-art{display:block!important;position:relative;grid-area:art;width:116px;height:88px;min-width:116px;min-height:0;padding:0;overflow:hidden;border:1px solid rgba(255,255,255,.1);border-radius:16px;background:#151720}
-.exercise-diagram{width:100%;height:100%;position:relative;display:flex;flex-direction:column;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,rgba(255,83,104,.13),transparent 70%),linear-gradient(145deg,#22232d,#151720)}
+.exercise-diagram{width:100%;height:100%;position:relative;display:flex;flex-direction:column;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,rgba(255,83,104,.16),transparent 68%),linear-gradient(145deg,#252630,#13151d)}
+.exercise-diagram:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.045),transparent 36%,transparent 68%,rgba(255,255,255,.025))}
 .exercise-diagram svg{display:block;width:100%;height:100%;overflow:visible}
-.exercise-diagram .pose-panel{fill:rgba(255,255,255,.025);stroke:rgba(255,255,255,.075);stroke-width:.8}
-.exercise-diagram .pose-tag{font:600 6px sans-serif;letter-spacing:.5px;fill:#b9bac5}
-.exercise-diagram .human{filter:drop-shadow(0 2px 2px rgba(0,0,0,.24))}
-.exercise-diagram .torso{stroke:#ff647b;stroke-width:9;stroke-linecap:round;fill:none}
-.exercise-diagram .arm,.exercise-diagram .forearm,.exercise-diagram .thigh,.exercise-diagram .shin{stroke:#f2c2a8;stroke-width:6.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
-.exercise-diagram .forearm{stroke:#eab69f;stroke-width:6.2}
-.exercise-diagram .thigh{stroke:#f2c2a8;stroke-width:8}
-.exercise-diagram .shin{stroke:#e8b39b;stroke-width:6.5}
-.exercise-diagram .neck{stroke:#eab69f;stroke-width:4.2;stroke-linecap:round}
-.exercise-diagram .head{fill:#f2c4a8;stroke:#ffe0cf;stroke-width:.8}
-.exercise-diagram .pelvis{fill:none;stroke:#ff647b;stroke-width:5;stroke-linecap:round}
-.exercise-diagram .joint{fill:#ffe0ce;stroke:#bd8579;stroke-width:.8}
+.exercise-diagram .pose-panel{fill:rgba(255,255,255,.025);stroke:rgba(255,255,255,.085);stroke-width:.8}
+.exercise-diagram .pose-tag{font:700 6px sans-serif;letter-spacing:.55px;fill:#c5c4ce}
+.exercise-diagram .human{filter:drop-shadow(0 2px 2px rgba(0,0,0,.38))}
+.exercise-diagram .torso-shadow{fill:#a94c60;stroke:#10121a;stroke-width:2}
+.exercise-diagram .torso-fill{fill:#f07883;stroke:#ffc1b9;stroke-width:.7}
+.exercise-diagram .upper-arm-edge,.exercise-diagram .lower-arm-edge,.exercise-diagram .upper-leg-edge,.exercise-diagram .lower-leg-edge{stroke:#25232d;stroke-width:9.5;stroke-linecap:round;fill:none}
+.exercise-diagram .upper-arm,.exercise-diagram .lower-arm{stroke:#f2c3a9;stroke-width:7;stroke-linecap:round;fill:none}
+.exercise-diagram .upper-leg,.exercise-diagram .lower-leg{stroke:#d9a18f;stroke-width:8.1;stroke-linecap:round;fill:none}
+.exercise-diagram .neck-edge{stroke:#29232c;stroke-width:5.7;stroke-linecap:round}
+.exercise-diagram .neck{stroke:#efb99f;stroke-width:3.8;stroke-linecap:round}
+.exercise-diagram .head-shadow{fill:#2a222b}
+.exercise-diagram .head{fill:#f0bea3;stroke:#ffe0ce;stroke-width:.65}
+.exercise-diagram .hair{fill:#49333a}
+.exercise-diagram .joint{fill:#f5cbb5;stroke:#b87976;stroke-width:.75}
 .exercise-diagram .shoe{fill:#ff647b;stroke:#ffd4c2;stroke-width:.6}
 .exercise-diagram .gear{stroke:#ff8798;stroke-width:2.2;stroke-linecap:round;fill:none}
 .exercise-diagram .floor{stroke:#747987;stroke-width:1.5;stroke-dasharray:3 3;fill:none}
 .exercise-diagram .band{stroke:#ff7186;stroke-width:2;fill:none}
-.exercise-diagram .diagram-arrow{stroke:#ff7186;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;fill:none;stroke-dasharray:3 3;animation:diagram-flow 1.3s linear infinite}
+.exercise-diagram .diagram-arrow{stroke:#ff7186;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none;stroke-dasharray:3 3;animation:diagram-flow 1.3s linear infinite}
+.exercise-diagram .pose-panel{animation:panel-breathe 5s ease-in-out infinite}
 .exercise-diagram .diagram-caption{display:none}
-.exercise-diagram.is-large{height:204px;border:1px solid rgba(255,255,255,.09);border-radius:18px}
-.exercise-diagram.is-large svg{height:160px}
+.exercise-diagram.is-large{height:214px;border:1px solid rgba(255,255,255,.1);border-radius:18px}
+.exercise-diagram.is-large svg{height:168px}
 .exercise-diagram.is-large .diagram-caption{display:block;text-align:center;font-size:12px;line-height:1.8;color:#eee1e5;padding:0 12px 9px}
 .exercise-identity.exercise-art>.exercise-diagram{position:absolute;inset:0}
-@media(max-width:520px){.exercise-identity.exercise-art{width:94px;height:78px;min-width:94px}.exercise-diagram.is-large{height:190px}.exercise-diagram.is-large svg{height:148px}}
+@media(max-width:520px){.exercise-identity.exercise-art{width:94px;height:78px;min-width:94px}.exercise-diagram.is-large{height:198px}.exercise-diagram.is-large svg{height:156px}}
 @keyframes diagram-flow{to{stroke-dashoffset:-12}}
-@media(prefers-reduced-motion:reduce){.exercise-diagram .diagram-arrow{animation:none}}
+@keyframes panel-breathe{0%,100%{fill:rgba(255,255,255,.02)}50%{fill:rgba(255,255,255,.055)}}
+@media(prefers-reduced-motion:reduce){.exercise-diagram .diagram-arrow,.exercise-diagram .pose-panel{animation:none}}
 </style></head>
 <body><header class="hero"><main>
 <div class="topline"><span class="brand-mark">C</span><span>CALISTHENICS / 30 DAYS</span><span class="live-pill">● برنامه فعال</span></div>
@@ -421,10 +426,11 @@ const entries=[
 const [label,key,caption]=entries.find(x=>n.includes(x[0]))||entries[13];
 const [a,b]=P[key];
 const body=(p)=>{const [h,sh,el,wr,hip,kn,an]=p;
-const ln=(u,v,c)=>'<path class="'+c+'" d="M'+u[0]+' '+u[1]+' L'+v[0]+' '+v[1]+'"/>';
-const joint=(u)=>'<circle class="joint" cx="'+u[0]+'" cy="'+u[1]+'" r="2.7"/>';
-const limb=ln(sh,el,"arm")+ln(el,wr,"forearm")+ln(hip,kn,"thigh")+ln(kn,an,"shin");
-return '<g class="human">'+ln(sh,hip,"torso")+limb+'<path class="neck" d="M'+h[0]+' '+(h[1]+5)+' L'+sh[0]+' '+(sh[1]-1)+'"/><circle class="head" cx="'+h[0]+'" cy="'+h[1]+'" r="5.8"/><path class="pelvis" d="M'+(hip[0]-4)+' '+(hip[1]-1)+' Q'+hip[0]+' '+(hip[1]+5)+' '+(hip[0]+5)+' '+(hip[1]-1)+'"/>'+[sh,el,wr,hip,kn].map(joint).join("")+'<circle class="shoe" cx="'+(an[0]+3)+'" cy="'+an[1]+'" r="2.6"/></g>'};
+const path=(u,v,c)=>'<path class="'+c+'" d="M'+u[0]+' '+u[1]+' L'+v[0]+' '+v[1]+'"/>';
+const joint=(u,r=3.1)=>'<circle class="joint" cx="'+u[0]+'" cy="'+u[1]+'" r="'+r+'"/>';
+const limb=(u,v,c)=>path(u,v,c+"-edge")+path(u,v,c);
+const torso='M'+(sh[0]-4)+' '+sh[1]+' Q'+(sh[0]-2)+' '+(sh[1]-3)+' '+(sh[0]+3)+' '+(sh[1]-1)+' L'+(hip[0]+4)+' '+(hip[1]+1)+' Q'+hip[0]+' '+(hip[1]+5)+' '+(hip[0]-4)+' '+(hip[1]+1)+' Z';
+return '<g class="human"><path class="torso-shadow" d="'+torso+'"/><path class="torso-fill" d="'+torso+'"/>'+limb(sh,el,"upper-arm")+limb(el,wr,"lower-arm")+limb(hip,kn,"upper-leg")+limb(kn,an,"lower-leg")+'<path class="neck-edge" d="M'+h[0]+' '+(h[1]+5)+' L'+sh[0]+' '+(sh[1]-1)+'"/><path class="neck" d="M'+h[0]+' '+(h[1]+5)+' L'+sh[0]+' '+(sh[1]-1)+'"/><circle class="head-shadow" cx="'+h[0]+'" cy="'+h[1]+'" r="6.3"/><circle class="head" cx="'+h[0]+'" cy="'+h[1]+'" r="5.7"/><path class="hair" d="M'+(h[0]-5)+' '+(h[1]-1)+' Q'+(h[0]-4)+' '+(h[1]-8)+' '+(h[0]+2)+' '+(h[1]-6)+' Q'+(h[0]+6)+' '+(h[1]-4)+' '+(h[0]+5)+' '+(h[1]+1)+' Q'+h[0]+' '+(h[1]-2)+' '+(h[0]-5)+' '+(h[1]-1)+'Z"/>'+joint(sh,4.1)+joint(el,3.2)+joint(wr,2.8)+joint(hip,4)+joint(kn,3.5)+'<path class="shoe" d="M'+(an[0]-1)+' '+(an[1]-1)+'q5 -2 8 1l2 2h-10z"/></g>'};
 const floor=["push","plank","climber","side","bird","bridge","crunch","deadbug"].includes(key);
 const bar=key==="pull";
 const dumbbell=["row","press","raise","curl"].includes(key);
