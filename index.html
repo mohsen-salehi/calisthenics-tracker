@@ -414,24 +414,14 @@ const items=[
 ];
 const item=items.find(x=>n.includes(x[0]))||items[13];
 const [label,kind,caption,poses]=item;
-const draw=(p,offset)=>{
-const q=p.map((v,i)=>i%2===0?v+offset:v);
-const [hx,hy,sx,sy,ex,ey,wx,wy,px,py,kx,ky,ax,ay]=q;
+const draw=p=>{
+const [hx,hy,sx,sy,ex,ey,wx,wy,px,py,kx,ky,ax,ay]=p;
 const line=(x1,y1,x2,y2,cls,w)=>'<path class="'+cls+'" d="M'+x1+' '+y1+' L'+x2+' '+y2+'" stroke-width="'+w+'"/>';
-return '<g class="figure">'+
-'<circle class="head" cx="'+hx+'" cy="'+hy+'" r="5.2"/>'+
-line(sx,sy,px,py,"torso",11)+
-line(sx+2,sy+1,ex+3,ey+2,"limb",5.8)+line(ex+3,ey+2,wx+3,wy+2,"limb",5.8)+
-line(sx-2,sy+2,ex-1,ey+3,"limb back",4.8)+line(ex-1,ey+3,wx-1,wy+3,"limb back",4.8)+
-line(px,py,kx,ky,"shorts",7.5)+line(kx,ky,ax,ay,"limb",6)+
-line(px+4,py+1,kx+5,ky,"shorts back",6)+line(kx+5,ky,ax+6,ay,"limb back",5)+
-'<circle class="joint" cx="'+sx+'" cy="'+sy+'" r="2.2"/><circle class="joint" cx="'+px+'" cy="'+py+'" r="2.2"/>'+
-'<path class="shoe" d="M'+(ax-2)+' '+ay+' q5 -2 9 1 l2 3 h-12z"/>'+
-'</g>';
+return '<g class="figure"><circle class="head" cx="'+hx+'" cy="'+hy+'" r="5.2"/>'+line(sx,sy,px,py,"torso",11)+line(sx+2,sy+1,ex+3,ey+2,"limb",5.8)+line(ex+3,ey+2,wx+3,wy+2,"limb",5.8)+line(sx-2,sy+2,ex-1,ey+3,"limb back",4.8)+line(ex-1,ey+3,wx-1,wy+3,"limb back",4.8)+line(px,py,kx,ky,"shorts",7.5)+line(kx,ky,ax,ay,"limb",6)+line(px+4,py+1,kx+5,ky,"shorts back",6)+line(kx+5,ky,ax+6,ay,"limb back",5)+'<circle class="joint" cx="'+sx+'" cy="'+sy+'" r="2.2"/><circle class="joint" cx="'+px+'" cy="'+py+'" r="2.2"/><path class="shoe" d="M'+(ax-2)+' '+ay+' q5 -2 9 1 l2 3 h-12z"/></g>';
 };
-const equipment=kind==="pull"?'<path class="equip" d="M18 7H82 M24 7v5 M76 7v5"/>':kind==="push"||kind==="plank"||kind==="climber"||kind==="side"||kind==="bird"||kind==="bridge"||kind==="crunch"||kind==="deadbug"?'<path class="floorline" d="M7 79H93"/>':kind==="row"||kind==="press"||kind==="raise"||kind==="curl"?'<g class="weights"><rect x="30" y="45" width="5" height="9" rx="1"/><rect x="66" y="45" width="5" height="9" rx="1"/></g>':kind==="squat"||kind==="band"?'<path class="bandline" d="M35 67 Q50 73 67 67"/>':'<path class="floorline" d="M12 80H88"/>';
-const scene=(p,off)=>'<g transform="translate('+off+' 0)">'+equipment+draw(p,0)+'</g>';
-return '<div class="exercise-demo instruction-plate'+(large?' is-large':'')+'" role="img" aria-label="'+label+'؛ دو مرحله شماتیک حرکت"><div class="plate-top"><span>راهنمای حرکت</span><span class="plate-index">01 / 02</span></div><svg viewBox="0 0 220 100" aria-hidden="true"><defs><linearGradient id="shirt-'+kind+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7b87"/><stop offset="1" stop-color="#e42e48"/></linearGradient></defs><rect class="pose-card" x="2" y="2" width="104" height="94" rx="9"/><rect class="pose-card" x="114" y="2" width="104" height="94" rx="9"/>'+scene(poses[0],0)+scene(poses[1],110)+'<path class="direction" d="M99 48h22m-6 -4 6 4 -6 4"/></svg><div class="plate-bottom"><span>شروع</span><span class="plate-caption">'+caption+'</span><span>حرکت</span></div></div>';
+const equipment=kind==="pull"?'<path class="equip" d="M18 7H82 M24 7v5 M76 7v5"/>':["push","plank","climber","side","bird","bridge","crunch","deadbug"].includes(kind)?'<path class="floorline" d="M7 79H93"/>':["row","press","raise","curl"].includes(kind)?'<g class="weights"><rect x="30" y="45" width="5" height="9" rx="1"/><rect x="66" y="45" width="5" height="9" rx="1"/></g>':["squat","band"].includes(kind)?'<path class="bandline" d="M35 67 Q50 73 67 67"/>':'<path class="floorline" d="M12 80H88"/>';
+const scene=(p,off)=>'<g transform="translate('+off+' 0)">'+equipment+draw(p)+'</g>';
+return '<div class="exercise-demo instruction-plate'+(large?' is-large':'')+'" role="img" aria-label="'+label+'؛ دو مرحله شماتیک حرکت"><div class="plate-top"><span>راهنمای حرکت</span><span class="plate-index">۰۱ / ۰۲</span></div><svg viewBox="0 0 220 100" aria-hidden="true"><rect class="pose-card" x="2" y="2" width="104" height="94" rx="9"/><rect class="pose-card" x="114" y="2" width="104" height="94" rx="9"/>'+scene(poses[0],0)+scene(poses[1],110)+'<path class="direction" d="M99 48h22m-6 -4 6 4 -6 4"/></svg><div class="plate-bottom"><span>شروع</span><span class="plate-caption">'+caption+'</span><span>حرکت</span></div></div>';
 }/* Rebuilt movement instruction plates */
 .exercise-art{background:transparent!important;border:0!important}
 .exercise-art .exercise-demo{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:inherit}
@@ -461,127 +451,6 @@ return '<div class="exercise-demo instruction-plate'+(large?' is-large':'')+'" r
 @keyframes plate-flow{0%,100%{opacity:.45;transform:translateX(0)}50%{opacity:1;transform:translateX(3px)}}
 @media(max-width:520px){.exercise-art{width:88px;height:70px;min-width:88px}.exercise-art .exercise-demo{inset:0}.instruction-plate{padding:3px 4px}.instruction-plate .plate-top,.instruction-plate .plate-bottom{font-size:6px}.instruction-plate .plate-caption{display:none}.instruction-plate.is-large{min-height:190px}.instruction-plate.is-large svg{min-height:130px}}
 @media(prefers-reduced-motion:reduce){.instruction-plate .direction{animation:none}}
-.exercise-identity{min-width:76px;min-height:64px;border-radius:14px;background:linear-gradient(145deg,#29232d,#171a24);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:#f4dce0;font-size:9px;text-align:center;padding:6px}
-.exercise-identity-mark{width:25px;height:25px;border:1px solid rgba(255,110,130,.65);border-radius:50%;display:grid;place-items:center;color:#ff7185;font-size:15px;font-weight:800}
-.guide-section,.guide-safety{padding:10px 12px;margin-top:8px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07)}
-.guide-section b,.guide-safety b{font-size:12px;color:#ffd2d9}
-.guide-section p,.guide-safety p{font-size:12px;line-height:1.9;margin:5px 0 0;color:#e5e0e5}
-.guide-safety{border-color:rgba(255,105,105,.35);background:rgba(180,35,55,.10)}
-.guide-safety b{color:#ff9aa8}
-
-/* Animated exercise cues: schematic only; written form cues remain authoritative */
-.exercise-demo{--demo-skin:#efc3a1;--demo-shirt:#ff5368;position:relative;isolation:isolate;width:104px;height:76px;min-width:104px;overflow:hidden;border:1px solid rgba(255,255,255,.08);border-radius:15px;background:radial-gradient(circle at 75% 18%,rgba(255,83,104,.2),transparent 42%),linear-gradient(145deg,#29232d,#171a24)}
-.exercise-demo.is-large{width:100%;height:150px;min-width:0;border-radius:16px}
-.demo-floor{position:absolute;left:8%;right:8%;bottom:17%;height:2px;background:linear-gradient(90deg,transparent,#85818e,transparent)}
-.demo-equipment{position:absolute;left:18%;right:18%;top:13%;height:4px;border-radius:6px;background:#ff8797;opacity:0}
-.demo-person{position:absolute;left:50%;top:43%;width:64px;height:62px;transform:translate(-50%,-50%);transform-origin:50% 50%;z-index:2}
-.demo-person i{position:absolute;display:block;font-style:normal}
-.demo-head{left:25px;top:0;width:11px;height:11px;border-radius:50%;background:var(--demo-skin)}
-.demo-neck{left:28px;top:9px;width:6px;height:6px;border-radius:3px;background:var(--demo-skin)}
-.demo-torso{left:20px;top:14px;width:22px;height:23px;border-radius:8px;background:linear-gradient(100deg,#ff8190,var(--demo-shirt) 65%,#d82e49)}
-.demo-arm{left:15px;top:16px;width:7px;height:18px;border-radius:8px;background:var(--demo-skin);transform-origin:50% 3px;transform:rotate(25deg)}
-.demo-arm:after,.demo-arm b{content:"";position:absolute;left:0;top:14px;width:6px;height:16px;border-radius:8px;background:var(--demo-skin);transform-origin:50% 3px;transform:rotate(-12deg)}
-.demo-arm-b{left:41px;transform:rotate(-25deg)}
-.demo-leg{left:21px;top:34px;width:8px;height:17px;border-radius:6px;background:#41495b;transform-origin:50% 2px;transform:rotate(7deg)}
-.demo-leg:after,.demo-leg b{content:"";position:absolute;left:0;top:13px;width:7px;height:15px;border-radius:6px;background:#d9dce4;transform-origin:50% 2px;transform:rotate(-5deg)}
-.demo-leg-b{left:33px;transform:rotate(-7deg)}
-.demo-motion-hint{position:absolute;z-index:3;left:5px;bottom:4px;padding:2px 5px;border-radius:8px;background:rgba(0,0,0,.38);color:#f4dce1;font-size:8px}
-.exercise-demo.pull .demo-equipment{opacity:1}
-.exercise-demo.pull .demo-person{animation:demo-pull-body 2.4s ease-in-out infinite}
-.exercise-demo.pull .demo-arm-a{animation:demo-pull-arm 2.4s ease-in-out infinite}
-.exercise-demo.pull .demo-arm-b{animation:demo-pull-arm 2.4s ease-in-out infinite reverse}
-.exercise-demo.push .demo-person,.exercise-demo.plank .demo-person,.exercise-demo.climber .demo-person{transform:translate(-50%,-50%) rotate(90deg) scale(.85)}
-.exercise-demo.push .demo-arm-a,.exercise-demo.push .demo-arm-b{animation:demo-push-arm 2s ease-in-out infinite}
-.exercise-demo.row .demo-person{animation:demo-hinge 2.4s ease-in-out infinite}
-.exercise-demo.row .demo-arm-a,.exercise-demo.row .demo-arm-b{animation:demo-row-arm 2.4s ease-in-out infinite}
-.exercise-demo.squat .demo-person{animation:demo-squat-body 2.2s ease-in-out infinite}
-.exercise-demo.squat .demo-leg-a{animation:demo-squat-leg 2.2s ease-in-out infinite}
-.exercise-demo.squat .demo-leg-b{animation:demo-squat-leg 2.2s ease-in-out infinite reverse}
-.exercise-demo.lunge .demo-person{animation:demo-lunge-body 2.4s ease-in-out infinite}
-.exercise-demo.lunge .demo-leg-a{animation:demo-lunge-a 2.4s ease-in-out infinite}
-.exercise-demo.lunge .demo-leg-b{animation:demo-lunge-b 2.4s ease-in-out infinite}
-.exercise-demo.bridge .demo-person,.exercise-demo.reverse-crunch .demo-person,.exercise-demo.deadbug .demo-person,.exercise-demo.side-plank .demo-person,.exercise-demo.bird-dog .demo-person{transform:translate(-50%,-45%) rotate(90deg) scale(.82)}
-.exercise-demo.bridge .demo-torso{animation:demo-bridge 2.2s ease-in-out infinite}
-.exercise-demo.reverse-crunch .demo-leg-a,.exercise-demo.reverse-crunch .demo-leg-b{animation:demo-reverse-crunch 2.2s ease-in-out infinite}
-.exercise-demo.deadbug .demo-arm-a{animation:demo-reach 2.4s ease-in-out infinite}
-.exercise-demo.deadbug .demo-leg-b{animation:demo-extend 2.4s ease-in-out infinite}
-.exercise-demo.press .demo-arm-a,.exercise-demo.press .demo-arm-b{animation:demo-overhead 2.2s ease-in-out infinite}
-.exercise-demo.raise .demo-arm-a,.exercise-demo.raise .demo-arm-b{animation:demo-lateral 2.2s ease-in-out infinite}
-.exercise-demo.curl .demo-arm-a,.exercise-demo.curl .demo-arm-b{animation:demo-curl 2s ease-in-out infinite}
-.exercise-demo.band-walk .demo-person{animation:demo-side-shift 2s ease-in-out infinite}
-.exercise-demo.band-walk .demo-leg-a{animation:demo-step 2s ease-in-out infinite}
-.exercise-demo.band-walk .demo-leg-b{animation:demo-step 2s ease-in-out infinite reverse}
-.exercise-demo.side-plank .demo-torso{animation:demo-side-lift 2.4s ease-in-out infinite}
-.exercise-demo.climber .demo-leg-a{animation:demo-climb 1.2s ease-in-out infinite}
-.exercise-demo.climber .demo-leg-b{animation:demo-climb 1.2s ease-in-out infinite reverse}
-.exercise-demo.step-jack .demo-arm-a,.exercise-demo.step-jack .demo-arm-b{animation:demo-jack-arm 2.2s ease-in-out infinite}
-.exercise-demo.step-jack .demo-leg-a,.exercise-demo.step-jack .demo-leg-b{animation:demo-step 2.2s ease-in-out infinite}
-.exercise-demo.bird-dog .demo-arm-a{animation:demo-reach 2.4s ease-in-out infinite}
-.exercise-demo.bird-dog .demo-leg-b{animation:demo-extend 2.4s ease-in-out infinite}
-@keyframes demo-pull-body{0%,100%{translate:0 4px}50%{translate:0 -6px}}
-@keyframes demo-pull-arm{0%,100%{rotate:0deg}50%{rotate:-42deg}}
-@keyframes demo-push-arm{0%,100%{rotate:0deg}50%{rotate:22deg}}
-@keyframes demo-hinge{0%,100%{rotate:0deg}50%{rotate:12deg}}
-@keyframes demo-row-arm{0%,100%{rotate:0deg}50%{rotate:-38deg}}
-@keyframes demo-squat-body{0%,100%{translate:0 0}50%{translate:0 6px}}
-@keyframes demo-squat-leg{0%,100%{rotate:0deg}50%{rotate:24deg}}
-@keyframes demo-lunge-body{0%,100%{translate:0 0}50%{translate:0 5px}}
-@keyframes demo-lunge-a{0%,100%{rotate:5deg}50%{rotate:30deg}}
-@keyframes demo-lunge-b{0%,100%{rotate:-5deg}50%{rotate:-25deg}}
-@keyframes demo-bridge{0%,100%{translate:0 3px}50%{translate:0 -8px}}
-@keyframes demo-reverse-crunch{0%,100%{rotate:0deg}50%{rotate:28deg}}
-@keyframes demo-reach{0%,100%{rotate:18deg}50%{rotate:-55deg}}
-@keyframes demo-extend{0%,100%{rotate:-8deg}50%{rotate:42deg}}
-@keyframes demo-overhead{0%,100%{rotate:0deg}50%{rotate:-78deg}}
-@keyframes demo-lateral{0%,100%{rotate:0deg}50%{rotate:-62deg}}
-@keyframes demo-curl{0%,100%{rotate:0deg}50%{rotate:-48deg}}
-@keyframes demo-side-shift{0%,100%{translate:0 0}50%{translate:5px 0}}
-@keyframes demo-step{0%,100%{translate:0 0}50%{translate:7px 0}}
-@keyframes demo-side-lift{0%,100%{translate:0 0}50%{translate:0 -6px}}
-@keyframes demo-climb{0%,100%{rotate:0deg}50%{rotate:45deg}}
-@keyframes demo-jack-arm{0%,100%{rotate:0deg}50%{rotate:-65deg}}
-@media(prefers-reduced-motion:reduce){.exercise-demo,.exercise-demo *{animation:none!important}}
-
-/* Final exercise-art layout overrides */
-.exercise-identity.exercise-art{display:block!important;position:relative;grid-area:art;width:104px;height:76px;min-width:104px;min-height:0;padding:0;overflow:hidden;border:1px solid rgba(255,255,255,.08);border-radius:15px;background:#1a1b24}
-.exercise-identity.exercise-art>.motion-scene{position:absolute;inset:0;display:block;width:100%;height:100%;min-height:0;border:0;border-radius:inherit}
-.motion-scene.is-large{width:100%;height:150px;min-height:150px}
-@media(max-width:520px){.exercise-identity.exercise-art{display:block!important;width:88px;height:70px;min-width:88px;min-height:0;padding:0}.exercise-identity.exercise-art>.motion-scene{width:100%;height:100%;min-height:0}}
-
-/* Premium illustrated exercise cards */
-.exercise-identity.exercise-art{display:block!important;position:relative;grid-area:art;width:116px;height:88px;min-width:116px;min-height:0;padding:0;overflow:hidden;border:1px solid rgba(255,255,255,.1);border-radius:16px;background:#151720}
-.exercise-diagram{width:100%;height:100%;position:relative;display:flex;flex-direction:column;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,rgba(255,83,104,.16),transparent 68%),linear-gradient(145deg,#252630,#13151d)}
-.exercise-diagram:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.045),transparent 36%,transparent 68%,rgba(255,255,255,.025))}
-.exercise-diagram svg{display:block;width:100%;height:100%;overflow:visible}
-.exercise-diagram .pose-panel{fill:rgba(255,255,255,.025);stroke:rgba(255,255,255,.085);stroke-width:.8}
-.exercise-diagram .pose-tag{font:700 6px sans-serif;letter-spacing:.55px;fill:#c5c4ce}
-.exercise-diagram .human{filter:drop-shadow(0 2px 2px rgba(0,0,0,.38))}
-.exercise-diagram .torso-shadow{fill:#a94c60;stroke:#10121a;stroke-width:2}
-.exercise-diagram .torso-fill{fill:#f07883;stroke:#ffc1b9;stroke-width:.7}
-.exercise-diagram .upper-arm-edge,.exercise-diagram .lower-arm-edge,.exercise-diagram .upper-leg-edge,.exercise-diagram .lower-leg-edge{stroke:#25232d;stroke-width:9.5;stroke-linecap:round;fill:none}
-.exercise-diagram .upper-arm,.exercise-diagram .lower-arm{stroke:#f2c3a9;stroke-width:7;stroke-linecap:round;fill:none}
-.exercise-diagram .upper-leg,.exercise-diagram .lower-leg{stroke:#d9a18f;stroke-width:8.1;stroke-linecap:round;fill:none}
-.exercise-diagram .neck-edge{stroke:#29232c;stroke-width:5.7;stroke-linecap:round}
-.exercise-diagram .neck{stroke:#efb99f;stroke-width:3.8;stroke-linecap:round}
-.exercise-diagram .head-shadow{fill:#2a222b}
-.exercise-diagram .head{fill:#f0bea3;stroke:#ffe0ce;stroke-width:.65}
-.exercise-diagram .hair{fill:#49333a}
-.exercise-diagram .joint{fill:#f5cbb5;stroke:#b87976;stroke-width:.75}
-.exercise-diagram .shoe{fill:#ff647b;stroke:#ffd4c2;stroke-width:.6}
-.exercise-diagram .gear{stroke:#ff8798;stroke-width:2.2;stroke-linecap:round;fill:none}
-.exercise-diagram .floor{stroke:#747987;stroke-width:1.5;stroke-dasharray:3 3;fill:none}
-.exercise-diagram .band{stroke:#ff7186;stroke-width:2;fill:none}
-.exercise-diagram .diagram-arrow{stroke:#ff7186;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none;stroke-dasharray:3 3;animation:diagram-flow 1.3s linear infinite}
-.exercise-diagram .pose-panel{animation:panel-breathe 5s ease-in-out infinite}
-.exercise-diagram .diagram-caption{display:none}
-.exercise-diagram.is-large{height:214px;border:1px solid rgba(255,255,255,.1);border-radius:18px}
-.exercise-diagram.is-large svg{height:168px}
-.exercise-diagram.is-large .diagram-caption{display:block;text-align:center;font-size:12px;line-height:1.8;color:#eee1e5;padding:0 12px 9px}
-.exercise-identity.exercise-art>.exercise-diagram{position:absolute;inset:0}
-@media(max-width:520px){.exercise-identity.exercise-art{width:94px;height:78px;min-width:94px}.exercise-diagram.is-large{height:198px}.exercise-diagram.is-large svg{height:156px}}
-@keyframes diagram-flow{to{stroke-dashoffset:-12}}
-@keyframes panel-breathe{0%,100%{fill:rgba(255,255,255,.02)}50%{fill:rgba(255,255,255,.055)}}
-@media(prefers-reduced-motion:reduce){.exercise-diagram .diagram-arrow,.exercise-diagram .pose-panel{animation:none}}
 </style></head>
 <body><header class="hero"><main>
 <div class="topline"><span class="brand-mark">C</span><span>CALISTHENICS / 30 DAYS</span><span class="live-pill">● برنامه فعال</span></div>
