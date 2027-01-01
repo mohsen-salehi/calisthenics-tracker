@@ -292,6 +292,27 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
 .exercise-identity.exercise-art>.motion-scene{position:absolute;inset:0;display:block;width:100%;height:100%;min-height:0;border:0;border-radius:inherit}
 .motion-scene.is-large{width:100%;height:150px;min-height:150px}
 @media(max-width:520px){.exercise-identity.exercise-art{display:block!important;width:88px;height:70px;min-width:88px;min-height:0;padding:0}.exercise-identity.exercise-art>.motion-scene{width:100%;height:100%;min-height:0}}
+
+/* Exercise diagrams: clean two-pose instructional vectors */
+.exercise-identity.exercise-art{display:block!important;position:relative;grid-area:art;width:104px;height:76px;min-width:104px;min-height:0;padding:0;overflow:hidden;border:1px solid rgba(255,255,255,.09);border-radius:15px;background:linear-gradient(145deg,#25212a,#171922)}
+.exercise-diagram{width:100%;height:100%;position:relative;display:flex;flex-direction:column;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,rgba(255,83,104,.13),transparent 65%)}
+.exercise-diagram svg{display:block;width:100%;height:calc(100% - 15px);overflow:visible}
+.exercise-diagram .torso{stroke:#ff647b;stroke-width:9;stroke-linecap:round;fill:none}
+.exercise-diagram .limb{stroke:#f1c5a8;stroke-width:7;stroke-linecap:round;fill:none}
+.exercise-diagram .diagram-body circle{fill:#f1c5a8;stroke:#25212a;stroke-width:1}
+.exercise-diagram .equipment{stroke:#ff8293;stroke-width:4;stroke-linecap:round;fill:none}
+.exercise-diagram .floor-line{stroke:#777987;stroke-width:1.5;stroke-dasharray:3 3;fill:none}
+.exercise-diagram .band-line{stroke:#ff7186;stroke-width:2.5;fill:none}
+.exercise-diagram .direction-arrow{stroke:#ff7186;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none;stroke-dasharray:4 3;animation:diagram-flow 1.4s linear infinite}
+.exercise-diagram .diagram-label{font-size:7px;fill:#d8d4dc;text-anchor:middle}
+.exercise-diagram .diagram-caption{display:none}
+.exercise-diagram.is-large{height:156px;border:1px solid rgba(255,255,255,.08);border-radius:15px}
+.exercise-diagram.is-large svg{height:112px}
+.exercise-diagram.is-large .diagram-caption{display:block;text-align:center;font-size:11px;line-height:1.7;color:#e9dfe3;padding:0 8px 7px}
+.exercise-identity.exercise-art>.exercise-diagram{position:absolute;inset:0}
+@media(max-width:520px){.exercise-identity.exercise-art{width:88px;height:70px;min-width:88px}.exercise-diagram.is-large{height:150px}}
+@keyframes diagram-flow{to{stroke-dashoffset:-14}}
+@media(prefers-reduced-motion:reduce){.exercise-diagram .direction-arrow{animation:none}}
 </style></head>
 <body><header class="hero"><main>
 <div class="topline"><span class="brand-mark">C</span><span>CALISTHENICS / 30 DAYS</span><span class="live-pill">● برنامه فعال</span></div>
@@ -358,17 +379,42 @@ const guideData=[
 
 function exerciseArt(name,large=false){
 const n=name.toLowerCase();
-const kinds=[
-["بارفیکس","pull",false],["شنا","push",true],["زیربغل خم دمبل","row",false],
-["اسکوات با کش","squat",false],["لانج عقب","lunge",false],["پل باسن","bridge",true],
-["کرانچ معکوس","crunch",true],["ددباگ","deadbug",true],["پرس سرشانه","press",false],
-["نشر جانب","raise",false],["جلو بازو","curl",false],["راه رفتن طرفین با کش","band",false],
-["پلانک بغل","side",true],["پلانک","plank",true],["جک بدون پرش","jack",false],
-["کوهنوردی آرام","climber",true],["برد داگ","bird",true]
+const P={
+pull:[[[48,18],[48,30],[35,23],[35,9],[48,53],[42,67],[39,83]],[[48,12],[48,25],[39,28],[39,9],[48,50],[43,63],[42,80]]],
+push:[[[20,31],[33,37],[39,48],[45,59],[64,42],[81,44],[99,46]],[[20,31],[33,37],[43,40],[51,48],[64,42],[81,44],[99,46]]],
+row:[[[40,24],[49,35],[39,45],[32,55],[67,57],[76,70],[76,86]],[[40,24],[49,35],[44,42],[48,51],[67,57],[76,70],[76,86]]],
+squat:[[[48,10],[48,25],[39,37],[36,49],[51,52],[52,68],[52,86]],[[48,13],[48,27],[34,38],[30,48],[58,48],[72,57],[75,76]]],
+lunge:[[[47,11],[47,26],[38,37],[36,49],[50,51],[43,67],[42,85]],[[47,13],[47,27],[39,37],[37,48],[55,48],[77,59],[86,77]]],
+bridge:[[[19,59],[33,59],[27,66],[23,72],[65,59],[82,63],[99,65]],[[19,59],[33,59],[27,66],[23,72],[63,43],[81,59],[99,65]]],
+crunch:[[[18,58],[31,58],[39,62],[43,68],[60,58],[77,58],[94,58]],[[18,58],[31,58],[42,48],[47,43],[60,58],[77,58],[94,58]]],
+deadbug:[[[18,58],[31,58],[23,44],[15,35],[59,58],[76,48],[91,37]],[[18,58],[31,58],[21,42],[14,27],[59,58],[77,67],[95,78]]],
+press:[[[48,11],[48,27],[37,37],[34,51],[51,52],[53,68],[53,85]],[[48,11],[48,27],[35,16],[34,4],[51,52],[53,68],[53,85]]],
+raise:[[[48,11],[48,27],[36,37],[33,49],[51,52],[53,68],[53,85]],[[48,11],[48,27],[26,25],[14,24],[51,52],[53,68],[53,85]]],
+curl:[[[48,11],[48,27],[36,38],[34,51],[51,52],[53,68],[53,85]],[[48,11],[48,27],[34,40],[34,27],[51,52],[53,68],[53,85]]],
+band:[[[43,12],[43,27],[33,37],[30,49],[50,51],[55,66],[56,84]],[[43,12],[43,27],[33,37],[30,49],[50,51],[72,64],[81,81]]],
+side:[[[20,30],[34,36],[40,48],[41,64],[64,44],[82,44],[102,44]],[[20,30],[34,36],[40,48],[41,64],[64,39],[82,39],[102,39]]],
+plank:[[[20,31],[34,37],[39,49],[43,60],[65,42],[82,44],[101,46]],[[20,31],[34,37],[39,49],[43,60],[65,42],[82,44],[101,46]]],
+jack:[[[48,11],[48,27],[39,37],[36,48],[51,52],[53,68],[53,85]],[[48,11],[48,27],[24,21],[12,15],[51,52],[68,66],[84,81]]],
+climber:[[[18,31],[32,37],[38,49],[43,59],[65,42],[82,44],[101,46]],[[18,31],[32,37],[38,49],[43,59],[65,42],[72,55],[65,70]]],
+bird:[[[30,35],[40,43],[29,50],[22,57],[61,48],[74,60],[81,72]],[[30,35],[40,43],[20,34],[10,28],[61,48],[80,38],[95,29]]]
+};
+const entries=[
+["بارفیکس","pull","آویزان شدن و کشیدن سینه به سمت میله"],["شنا","push","بدن یک‌تکه؛ پایین رفتن کنترل‌شده و باز کردن آرنج"],
+["زیربغل خم دمبل","row","خم از مفصل لگن؛ کشیدن دمبل به کنار تنه"],["اسکوات با کش","squat","عقب بردن لگن و خم شدن زانوها در راستای پنجه"],
+["لانج عقب","lunge","قدم به عقب و پایین رفتن کنترل‌شده"],["پل باسن","bridge","بالا آوردن لگن با فشار پاشنه و انقباض باسن"],
+["کرانچ معکوس","crunch","جمع کردن لگن به سمت دنده‌ها؛ بدون تاب دادن پا"],["ددباگ","deadbug","باز کردن دست و پای مخالف با کمر خنثی"],
+["پرس سرشانه","press","بالا بردن دمبل‌ها بدون قوس دادن کمر"],["نشر جانب","raise","بالا آوردن دست‌ها تا حدود ارتفاع شانه"],
+["جلو بازو","curl","خم کردن آرنج بدون جلو و عقب بردن بازو"],["راه رفتن طرفین با کش","band","قدم جانبی کوتاه با زانوهای کمی خم"],
+["پلانک بغل","side","نگه داشتن بدن در یک خط و بالا آوردن لگن"],["پلانک","plank","حفظ خط مستقیم سر تا پاشنه"],
+["جک بدون پرش","jack","باز و بسته کردن دست و پا بدون پرش"],["کوهنوردی آرام","climber","آوردن متناوب زانو به سمت سینه با لگن ثابت"],
+["برد داگ","bird","دراز کردن دست و پای مخالف بدون چرخش لگن"]
 ];
-const match=kinds.find(([label])=>n.includes(label))||["حرکت","plank",true];
-const [label,motion,floor]=match;
-return '<div class="motion-scene '+motion+(floor?' floor':'')+(large?' is-large':'')+'" role="img" aria-label="نمای شماتیک متحرک '+label+'"><span class="motion-glow"></span><span class="motion-equipment"></span><span class="motion-floor"></span><div class="motion-person"><i class="m-head"></i><i class="m-neck"></i><i class="m-torso"></i><i class="m-arm m-arm-left"><b></b></i><i class="m-arm m-arm-right"><b></b></i><i class="m-leg m-leg-left"><b></b></i><i class="m-leg m-leg-right"><b></b></i></div><span class="motion-label">نمای شماتیک</span></div>';
+const entry=entries.find(x=>n.includes(x[0]))||entries[13];
+const [label,key,caption]=entry;
+const draw=p=>{const [h,sh,el,wr,hip,kn,an]=p;const line=(a,b,c)=>'<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" class="'+c+'"/>';const dot=a=>'<circle cx="'+a[0]+'" cy="'+a[1]+'" r="3"/>';return '<g class="diagram-body">'+line(sh,hip,"torso")+line(sh,el,"limb")+line(el,wr,"limb")+line(hip,kn,"limb")+line(kn,an,"limb")+dot(h)+dot(sh)+dot(el)+dot(wr)+dot(hip)+dot(kn)+dot(an)+'</g>'};
+const [a,b]=P[key];
+const equipment=key==="pull"?'<path d="M18 7H82" class="equipment"/><path d="M27 7v5M73 7v5" class="equipment"/>':["push","plank","climber","side","bird","bridge","crunch","deadbug"].includes(key)?'<path d="M8 76H104" class="floor-line"/>':key==="band"?'<path d="M42 49Q50 54 59 49" class="band-line"/>':"";
+return '<div class="exercise-diagram '+(large?'is-large':'')+'" role="img" aria-label="'+label+'؛ وضعیت شروع و پایان"><svg viewBox="0 0 240 96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'+equipment+'<g transform="translate(4 0)">'+draw(a)+'</g><g transform="translate(126 0)">'+draw(b)+'</g><path d="M105 43h25m-7-6 7 6-7 6" class="direction-arrow"/><text x="54" y="92" class="diagram-label">شروع</text><text x="176" y="92" class="diagram-label">پایان</text></svg><div class="diagram-caption">'+caption+'</div></div>';
 }
 const titles={A:"جلسه A",B:"جلسه B",C:"جلسه C",D:"جلسه D",R:"ریکاوری / استراحت"};
 let data={days:{},weeks:{}},selected=1,db=null;
@@ -394,6 +440,7 @@ info.append(title,subtitle);
 let toggle=document.createElement("button");toggle.className="guide-toggle";toggle.textContent="جزئیات حرکت";toggle.type="button";
 let panel=document.createElement("div");panel.className="guide";
 if(meta){
+const visual=document.createElement("div");visual.innerHTML=exerciseArt(item,true);panel.append(visual.firstElementChild);
 const intro=document.createElement("div");intro.className="guide-description";
 const strong=document.createElement("strong");strong.textContent="روش اجرای صحیح";
 const p=document.createElement("p");p.textContent=meta[2];intro.append(strong,p);panel.append(intro);
